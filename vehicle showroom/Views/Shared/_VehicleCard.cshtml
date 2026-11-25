@@ -1,0 +1,32 @@
+@model vehicle_showroom.Models.Vehicle
+
+<div class="vehicle-card">
+    <a class="vehicle-img-wrapper d-block" asp-controller="Home" asp-action="VehicleDetails" asp-route-id="@Model.Id">
+        <img alt="@Model.VehicleName" class="vehicle-img" decoding="async" loading="lazy" src="@Model.DisplayImage" />
+        <span class="price-badge">PKR @Model.Price.ToString("N0")</span>
+        @if (Model.IsFeatured)
+        {
+            <span class="vehicle-badge-new">Featured</span>
+        }
+        @if (Model.InStock && Model.StockQuantity <= 2)
+        {
+            <span class="ma-stock-low">Only @Model.StockQuantity left</span>
+        }
+    </a>
+
+    <div class="p-4 vehicle-card-body">
+        <div class="ma-card-meta mb-1">@Model.Brand · @Model.Year</div>
+        <h5 class="text-white mb-3">@Model.VehicleName</h5>
+
+        <div class="vehicle-specs">
+            <span><i class="fas fa-gas-pump"></i> @Model.FuelType</span>
+            <span><i class="fas fa-cog"></i> @Model.Transmission</span>
+            <span><i class="fas fa-car"></i> @Model.Category</span>
+        </div>
+
+        <div class="d-flex justify-content-between align-items-center vehicle-card-actions">
+            <a class="btn-details-sm" asp-controller="Home" asp-action="VehicleDetails" asp-route-id="@Model.Id">Details</a>
+            <partial name="_AddToCartButton" model="Model" view-data='new ViewDataDictionary(ViewData) { ["Css"] = "btn-cart-sm" }' />
+        </div>
+    </div>
+</div>

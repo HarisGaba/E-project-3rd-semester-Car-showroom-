@@ -1,0 +1,100 @@
+﻿@model List<vehicle_showroom.Models.Vehicle>
+@{
+    ViewData["Title"] = "Vehicles";
+    var status = ViewBag.Status as string;
+    var q = ViewBag.Q as string;
+    var tabs = new[] { ("", "All"), ("available", "Available"), ("out", "Out of stock"), ("featured", "Featured") };
+}
+
+<div class="ma-head">
+    <div>
+        <span class="ma-eyebrow">Inventory</span>
+        <h1>Vehicles</h1>
+        <p>@Model.Count vehicle@(Model.Count == 1 ? "" : "s") · @Model.Sum(v => v.StockQuantity) units in stock</p>
+    </div>
+    <a asp-action="AddVehicle" class="btn btn-primary"><i class="ti ti-plus me-1"></i> Add vehicle</a>
+</div>
+
+<div class="ma-toolbar">
+    <form method="get" class="ma-search" data-no-loading>
+        <i class="ti ti-search"></i>
+        <input name="q" value="@q" class="form-control" placeholder="Search name, brand, model" />
+        <input type="hidden" name="status" value="@status" />
+    </form>
+    <div class="ma-seg">
+        @foreach (var (value, label) in tabs)
+        {
+            <a asp-action="Vehicles" asp-route-status="@value" asp-route-q="@q" class="@((status ?? "") == value ? "active" : "")">@label</a>
+        }
+    </div>
+</div>
+
+<div class="card table-card">
+    @if (Model.Any())
+    {
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+                <thead>
+                    <tr>
+                        <th>Vehicle</th>
+                        <th>Body</th>
+                        <th>Year</th>
+                        <th class="text-end">Price</th>
+                        <th class="text-center">Stock</th>
+                        <th>Status</th>
+                        <th class="text-end">Actions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var vehicle in Model)
+                    {
+                        <tr>
+                            <td>
+                                <div class="d-flex align-items-center gap-3">
+                                    <img src="@vehicle.DisplayImage" class="ma-thumb" alt="" />
+                                    <div>
+                                        <div class="fw-semibold">
+                                            @vehicle.VehicleName
+                                            @if (vehicle.IsFeatured) { <i class="ti ti-star-filled text-warning ms-1" title="Featured"></i> }
+                                        </div>
+                                        <small class="text-muted">@vehicle.Brand @vehicle.Model · @vehicle.FuelType · @vehicle.Transmission</small>
+                                    </div>
+                                </div>
+                            </td>
+                            <td>@vehicle.Category</td>
+                            <td>@vehicle.Year</td>
+                            <td class="text-end text-nowrap">PKR @vehicle.Price.ToString("N0")</td>
+                            <td class="text-center fw-semibold @(vehicle.StockQuantity <= 1 ? "text-danger" : "")">@vehicle.StockQuantity</td>
+                            <td>
+                                @if (vehicle.InStock)
+                                {
+                                    <span class="ma-pill ma-pill-success">Available</span>
+                                }
+                                else
+                                {
+                                    <span class="ma-pill ma-pill-danger">Out of stock</span>
+                                }
+                            </td>
+                            <td class="text-end text-nowrap">
+                                <a asp-action="EditVehicle" asp-route-id="@vehicle.Id" class="btn btn-sm btn-light"><i class="ti ti-pencil"></i> Edit</a>
+                                <form asp-action="DeleteVehicle" method="post" class="d-inline" data-confirm="Delete @vehicle.VehicleName? Vehicles with sales history are archived instead.">
+                                    <input type="hidden" name="id" value="@vehicle.Id" />
+                                    <button type="submit" class="btn btn-sm btn-light text-danger" aria-label="Delete @vehicle.VehicleName"><i class="ti ti-trash"></i></button>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+    else
+    {
+        <div class="ma-empty">
+            <div class="ma-empty-icon"><i class="ti ti-car"></i></div>
+            <h5>@(string.IsNullOrEmpty(q) && string.IsNullOrEmpty(status) ? "No vehicles yet" : "No matching vehicles")</h5>
+            <p>@(string.IsNullOrEmpty(q) && string.IsNullOrEmpty(status) ? "Add your first vehicle to start selling online." : "Try a different search or filter.")</p>
+            <a asp-action="AddVehicle" class="btn btn-primary">Add vehicle</a>
+        </div>
+    }
+</div>

@@ -1,0 +1,458 @@
+@model IEnumerable<vehicle_showroom.Models.Vehicle>
+
+<section class="hero-cinematic d-flex align-items-center">
+    <div class="hero-overlay"></div>
+
+    <div class="container hero-content" data-aos="fade-right" data-aos-duration="1400">
+        <div class="row">
+            <div class="col-lg-7">
+
+                <h4 class="text-red mb-3 auto-style-2">
+                    2026 COLLECTION
+                </h4>
+
+                <h1 class="mb-3">
+                    UNLEASH <br />
+                    <span class="text-red">THE BEAST</span>
+                </h1>
+
+                <p class="lead mb-4 auto-style-3">
+                    Own the road with our curated performance machines.
+                    Order online, delivered to your door.
+                </p>
+
+                <div class="d-flex gap-4 mb-4 text-white">
+                    <span>
+                        <i class="fas fa-tachometer-alt text-red me-2"></i>
+                        720 HP
+                    </span>
+
+                    <span>
+                        <i class="fas fa-stopwatch text-red me-2"></i>
+                        0-60 in 2.8s
+                    </span>
+
+                    <span>
+                        <i class="fas fa-cog text-red me-2"></i>
+                        AWD
+                    </span>
+                </div>
+
+                <div>
+                    <a class="btn btn-red-solid me-3"
+                       href="/Home/Showroom">
+
+                        <i class="fas fa-car me-2"></i>
+                        Shop Now
+
+                    </a>
+
+                    <a class="btn btn-gold-outline"
+                       href="javascript:void(0)">
+
+                        <i class="fas fa-play me-2"></i>
+                        Cinematic Film
+
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="bg-dark-panel py-4">
+
+    <div class="container text-center">
+
+        <div class="row align-items-center justify-content-center"
+             data-aos="fade-up">
+
+            <div class="col-4 col-md-2">
+                <img alt="mercedes"
+                     class="auto-style-4"
+                     loading="lazy"
+                     src="~/Client/assets/logo-mercedes.png" />
+            </div>
+
+            <div class="col-4 col-md-2">
+                <img alt="bmw"
+                     class="auto-style-5"
+                     loading="lazy"
+                     src="~/Client/assets/logo-bmw.png" />
+            </div>
+
+            <div class="col-4 col-md-2">
+                <img alt="audi"
+                     class="auto-style-6"
+                     loading="lazy"
+                     src="~/Client/assets/logo-audi.png" />
+            </div>
+
+            <div class="col-4 col-md-2">
+                <img alt="tesla"
+                     class="auto-style-7"
+                     loading="lazy"
+                     src="~/Client/assets/logo-tesla.png" />
+            </div>
+
+            <div class="col-4 col-md-2">
+                <img alt="porsche"
+                     class="auto-style-7"
+                     loading="lazy"
+                     src="~/Client/assets/logo-porsche.png" />
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<div class="container my-5 py-5">
+
+    <div class="d-flex justify-content-between align-items-end mb-4"
+         data-aos="fade-up">
+
+        <div>
+            <h2 class="section-title">
+                PREMIUM <span class="text-red">INVENTORY</span>
+            </h2>
+
+            <div class="gold-divider"></div>
+        </div>
+
+        <a class="btn btn-gold-outline d-none d-md-block"
+           href="/Home/Showroom">
+
+            View All
+            <i class="fas fa-arrow-right ms-2"></i>
+
+        </a>
+
+    </div>
+
+    <div class="row g-4">
+
+        @if (Model != null && Model.Any())
+        {
+            foreach (var vehicle in Model)
+            {
+                <div class="col-md-6 col-lg-4"
+                     data-aos="fade-up">
+
+                    <div class="vehicle-card position-relative">
+
+                        <div class="position-relative">
+
+                            <img alt="@vehicle.VehicleName"
+                                 class="vehicle-img w-100"
+                                 decoding="async"
+                                 loading="lazy"
+                                 src="@vehicle.DisplayImage" />
+
+                            <span class="price-badge">
+                                PKR @vehicle.Price.ToString("N0")
+                            </span>
+
+                            @if (vehicle.IsFeatured)
+                            {
+                                <span class="vehicle-badge-new">
+                                    Featured
+                                </span>
+                            }
+
+                        </div>
+
+                        <div class="p-4 vehicle-card-body">
+
+                            <h4 class="text-white">
+                                @vehicle.VehicleName
+                            </h4>
+
+                            <p class="auto-style-8">
+
+                                <i class="fas fa-car text-red me-2"></i>
+
+                                @vehicle.Brand
+                                •
+                                @vehicle.Model
+
+                            </p>
+
+                            <div class="d-flex justify-content-between align-items-center vehicle-card-actions">
+
+                                <a class="btn btn-gold-outline btn-sm auto-style-9"
+                                   href="/Home/VehicleDetails/@vehicle.Id">
+
+                                    Details
+
+                                </a>
+
+                                <partial name="_AddToCartButton" model="vehicle" view-data='new ViewDataDictionary(ViewData) { ["Css"] = "btn btn-red-solid btn-sm auto-style-9" }' />
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+            }
+        }
+        else
+        {
+            <div class="col-12">
+
+                <div class="text-center py-5">
+
+                    <h4 class="text-white">
+                        No vehicles available
+                    </h4>
+
+                    <p class="text-muted">
+                        Vehicles added from admin panel will appear here.
+                    </p>
+
+                </div>
+
+            </div>
+        }
+
+    </div>
+
+</div>
+
+<div class="stats-parallax py-5 my-5 auto-style-10">
+
+    <div class="auto-style-11">
+
+        <div class="container text-center">
+
+            <div class="row g-4">
+
+                <div class="col-md-3" data-aos="zoom-in">
+
+                    <i class="fas fa-warehouse fa-3x text-red mb-3"></i>
+
+                    <h3 class="text-white">
+                        @ViewBag.TotalVehicles+
+                    </h3>
+
+                    <p class="auto-style-12">
+                        Cars in Stock
+                    </p>
+
+                </div>
+
+                <div class="col-md-3"
+                     data-aos="zoom-in"
+                     data-aos-delay="100">
+
+                    <i class="fas fa-smile fa-3x text-red mb-3"></i>
+
+                    <h3 class="text-white">
+                        15k+
+                    </h3>
+
+                    <p class="auto-style-12">
+                        Happy Owners
+                    </p>
+
+                </div>
+
+                <div class="col-md-3"
+                     data-aos="zoom-in"
+                     data-aos-delay="200">
+
+                    <i class="fas fa-trophy fa-3x text-red mb-3"></i>
+
+                    <h3 class="text-white">
+                        28
+                    </h3>
+
+                    <p class="auto-style-12">
+                        Years Legacy
+                    </p>
+
+                </div>
+
+                <div class="col-md-3"
+                     data-aos="zoom-in"
+                     data-aos-delay="300">
+
+                    <i class="fas fa-shipping-fast fa-3x text-red mb-3"></i>
+
+                    <h3 class="text-white">
+                        Global
+                    </h3>
+
+                    <p class="auto-style-12">
+                        Delivery
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<div class="container py-5"
+     data-aos="fade-up">
+
+    <div class="row align-items-center">
+
+        <div class="col-lg-5 mb-4">
+
+            <h2 class="section-title">
+                ELECTRIC <span class="text-red">FUTURE</span>
+            </h2>
+
+            <div class="gold-divider"></div>
+
+            <p class="auto-style-13">
+                Zero emissions, maximum adrenaline.
+                Shop our EV collection online.
+            </p>
+
+            <a class="btn btn-red-solid mt-3"
+               href="/Home/Electric">
+
+                <i class="fas fa-leaf me-2"></i>
+                Shop Electric
+
+            </a>
+
+        </div>
+
+        <div class="col-lg-7">
+
+            <div class="row g-3">
+
+                @{
+                    var electricVehicles =
+                    ViewBag.ElectricVehicles
+                    as List<vehicle_showroom.Models.Vehicle>;
+                }
+
+                @if (electricVehicles != null && electricVehicles.Any())
+                {
+                    foreach (var vehicle in electricVehicles)
+                    {
+                        <div class="col-6"
+                             data-aos="flip-left">
+
+                            <div class="vehicle-card p-3 text-center">
+
+                                <img class="auto-style-14 mb-2"
+                                     loading="lazy"
+                                     src="@vehicle.DisplayImage" />
+
+                                <h5 class="text-white">
+                                    @vehicle.VehicleName
+                                </h5>
+
+                                <span class="text-red fw-bold">
+                                    PKR @vehicle.Price.ToString("N0")
+                                </span>
+
+                            </div>
+
+                        </div>
+                    }
+                }
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<div class="container py-5"
+     data-aos="fade-up">
+
+    <div class="text-center mb-5">
+
+        <h2 class="section-title">
+            DRIVER <span class="text-red">REVIEWS</span>
+        </h2>
+
+        <div class="gold-divider auto-style-15"></div>
+
+    </div>
+
+    <div class="row g-4">
+
+        <div class="col-md-4"
+             data-aos="fade-up">
+
+            <div class="bg-dark-panel p-4 h-100 border-start border-red border-3">
+
+                <i class="fas fa-quote-right fa-2x text-red mb-3"></i>
+
+                <p class="auto-style-13">
+                    "Ordered my GT3 online.
+                    Delivery was white-glove.
+                    Flawless experience."
+                </p>
+
+                <strong class="text-white">
+                    — James R.
+                </strong>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-4"
+             data-aos="fade-up"
+             data-aos-delay="150">
+
+            <div class="bg-dark-panel p-4 h-100 border-start border-red border-3">
+
+                <i class="fas fa-quote-right fa-2x text-red mb-3"></i>
+
+                <p class="auto-style-13">
+                    "The EV selection is unmatched.
+                    Checkout process was seamless."
+                </p>
+
+                <strong class="text-white">
+                    — Sofia L.
+                </strong>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-4"
+             data-aos="fade-up"
+             data-aos-delay="300">
+
+            <div class="bg-dark-panel p-4 h-100 border-start border-red border-3">
+
+                <i class="fas fa-quote-right fa-2x text-red mb-3"></i>
+
+                <p class="auto-style-13">
+                    "Cinematic showroom,
+                    professional team.
+                    My new M4 is a beast."
+                </p>
+
+                <strong class="text-white">
+                    — David K.
+                </strong>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>

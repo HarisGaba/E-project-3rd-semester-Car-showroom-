@@ -1,0 +1,23 @@
+@{
+    var code = ViewBag.Code as int? ?? 404;
+    var (title, message, icon) = code switch
+    {
+        403 => ("Access restricted", "Your account doesn't have permission to view this page.", "fa-lock"),
+        404 => ("Page not found", "The page or vehicle you're looking for may have moved or sold.", "fa-road-barrier"),
+        _ => ("Something went wrong", "We hit an unexpected bump. Please try again in a moment.", "fa-triangle-exclamation")
+    };
+    ViewData["Title"] = title;
+}
+
+<div class="container py-5">
+    <div class="ma-empty my-5 mx-auto" style="max-width:640px">
+        <div class="ma-empty-icon"><i class="fas @icon"></i></div>
+        <span class="ma-kicker">Error @code</span>
+        <h1 class="h3 text-white mt-2 mb-2">@title</h1>
+        <p>@message</p>
+        <div class="d-flex flex-wrap justify-content-center gap-3">
+            <a asp-controller="Home" asp-action="Index" class="btn btn-red-solid px-4">Go Home</a>
+            <a asp-controller="Home" asp-action="Showroom" class="btn btn-gold-outline px-4">Browse Showroom</a>
+        </div>
+    </div>
+</div>

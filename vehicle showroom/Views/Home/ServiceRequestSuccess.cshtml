@@ -1,0 +1,21 @@
+﻿@{
+    ViewData["Title"] = "Request Received";
+    var number = TempData["ServiceRequestNo"] as string;
+}
+
+<div class="container py-5">
+    <div class="ma-panel p-4 p-md-5 mx-auto text-center" style="max-width:640px" data-aos="zoom-in">
+        <div class="ma-empty-icon"><i class="fas fa-screwdriver-wrench"></i></div>
+        <span class="ma-kicker">Request received</span>
+        <h1 class="h3 text-white mt-2 mb-3">We'll be in touch shortly</h1>
+        @if (number != null)
+        {
+            <p class="mb-2">Reference <strong class="text-gold">@number</strong></p>
+        }
+        <p class="text-muted mb-4">A service advisor will call you to confirm a time. Keep your reference handy.</p>
+        <div class="d-flex flex-wrap justify-content-center gap-3">
+            <a asp-action="Index" class="btn btn-red-solid px-4">Back to Home</a>
+            <a asp-action="Services" class="btn btn-gold-outline px-4">Submit Another</a>
+        </div>
+    </div>
+</div>

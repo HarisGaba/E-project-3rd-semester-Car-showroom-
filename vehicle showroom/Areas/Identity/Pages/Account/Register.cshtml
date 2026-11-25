@@ -1,0 +1,60 @@
+﻿@page
+@model RegisterModel
+@{
+    ViewData["Title"] = "Create Account";
+}
+
+<div class="ma-auth">
+    <div class="container">
+        <div class="ma-panel ma-auth-card" data-aos="fade-up">
+            <span class="ma-kicker">Join Motion Auto</span>
+            <h1 class="text-white mt-2 mb-1">Create account</h1>
+            <p class="text-muted mb-4">Save your details for faster checkout and order tracking.</p>
+
+            <form id="registerForm" asp-route-returnUrl="@Model.ReturnUrl" method="post" novalidate>
+                <div asp-validation-summary="ModelOnly" role="alert"></div>
+
+                <div class="form-floating mb-3">
+                    <input asp-for="Input.FullName" class="form-control" autocomplete="name" aria-required="true" placeholder="Full name" />
+                    <label asp-for="Input.FullName">Full name</label>
+                    <span asp-validation-for="Input.FullName"></span>
+                </div>
+
+                <div class="form-floating mb-3">
+                    <input asp-for="Input.Email" class="form-control" autocomplete="username" aria-required="true" placeholder="name@example.com" />
+                    <label asp-for="Input.Email">Email</label>
+                    <span asp-validation-for="Input.Email"></span>
+                </div>
+
+                <div class="form-floating mb-3">
+                    <input asp-for="Input.PhoneNumber" class="form-control" autocomplete="tel" placeholder="Phone" />
+                    <label asp-for="Input.PhoneNumber">Phone (optional)</label>
+                    <span asp-validation-for="Input.PhoneNumber"></span>
+                </div>
+
+                <div class="form-floating mb-3">
+                    <input asp-for="Input.Password" class="form-control" autocomplete="new-password" aria-required="true" placeholder="password" />
+                    <label asp-for="Input.Password">Password</label>
+                    <span asp-validation-for="Input.Password"></span>
+                </div>
+
+                <div class="form-floating mb-4">
+                    <input asp-for="Input.ConfirmPassword" class="form-control" autocomplete="new-password" aria-required="true" placeholder="password" />
+                    <label asp-for="Input.ConfirmPassword">Confirm password</label>
+                    <span asp-validation-for="Input.ConfirmPassword"></span>
+                </div>
+
+                <button id="registerSubmit" type="submit" class="btn btn-red-solid w-100">Create Account</button>
+
+                <p class="text-center text-muted mt-4 mb-0">
+                    Already have an account?
+                    <a asp-page="./Login" asp-route-returnUrl="@Model.ReturnUrl" class="text-gold text-decoration-none">Sign in</a>
+                </p>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

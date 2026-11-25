@@ -1,0 +1,105 @@
+﻿@model vehicle_showroom.ViewModels.ReportsViewModel
+@{
+    ViewData["Title"] = "Reports";
+    var maxCategory = Model.SalesByCategory.Any() ? Model.SalesByCategory.Max(x => x.Amount) : 1;
+    var maxStatus = Model.OrdersByStatus.Any() ? Model.OrdersByStatus.Max(x => x.Count) : 1;
+    var stats = new[]
+    {
+        ("ti-cash", "PKR " + Model.TotalRevenue.ToString("N0"), "Revenue collected"),
+        ("ti-hourglass", "PKR " + Model.OutstandingAmount.ToString("N0"), $"Outstanding · {Model.PendingBills} invoices"),
+        ("ti-receipt", Model.TotalOrders.ToString("N0"), $"Orders · {Model.CancelledOrders} cancelled"),
+        ("ti-users", Model.TotalCustomers.ToString("N0"), "Customers"),
+        ("ti-car", $"{Model.AvailableVehicles} / {Model.TotalVehicles}", "Vehicles available")
+    };
+}
+
+<div class="ma-head">
+    <div>
+        <span class="ma-eyebrow">Insights</span>
+        <h1>Reports</h1>
+        <p>Cancelled orders are excluded from revenue and sales figures.</p>
+    </div>
+    <button type="button" class="btn btn-light ma-no-print" onclick="window.print()" data-no-loading><i class="ti ti-printer me-1"></i> Print</button>
+</div>
+
+<div class="row g-3 mb-1">
+    @foreach (var (icon, value, label) in stats)
+    {
+        <div class="col-sm-6 col-xl">
+            <div class="card h-100 mb-0"><div class="card-body ma-stat"><span class="ma-stat-icon"><i class="ti @icon"></i></span><div class="min-w-0"><div class="ma-stat-value text-truncate">@value</div><div class="ma-stat-label">@label</div></div></div></div>
+        </div>
+    }
+</div>
+
+<div class="row g-4 mt-1">
+    <div class="col-lg-6">
+        <div class="card h-100">
+            <div class="card-body">
+                <h5 class="fw-bold mb-4">Sales by body type</h5>
+                @if (Model.SalesByCategory.Any())
+                {
+                    foreach (var (label, count, amount) in Model.SalesByCategory)
+                    {
+                        var pct = maxCategory == 0 ? 0 : (int)(amount / maxCategory * 100);
+                        <div class="mb-3">
+                            <div class="d-flex justify-content-between small mb-1"><span class="fw-semibold">@label <span class="text-muted fw-normal">· @count unit@(count == 1 ? "" : "s")</span></span><span>PKR @amount.ToString("N0")</span></div>
+                            <div class="ma-bar"><span style="width:@pct%"></span></div>
+                        </div>
+                    }
+                }
+                else
+                {
+                    <p class="text-muted mb-0">No sales yet.</p>
+                }
+            </div>
+        </div>
+    </div>
+
+    <div class="col-lg-6">
+        <div class="card h-100">
+            <div class="card-body">
+                <h5 class="fw-bold mb-4">Orders by status</h5>
+                @if (Model.OrdersByStatus.Any())
+                {
+                    foreach (var (label, count) in Model.OrdersByStatus.OrderByDescending(x => x.Count))
+                    {
+                        var pct = maxStatus == 0 ? 0 : count * 100 / maxStatus;
+                        <div class="mb-3">
+                            <div class="d-flex justify-content-between small mb-1"><span class="ma-pill ma-pill-@StatusStyle.For(label)">@label</span><span class="fw-semibold">@count</span></div>
+                            <div class="ma-bar"><span style="width:@pct%"></span></div>
+                        </div>
+                    }
+                }
+                else
+                {
+                    <p class="text-muted mb-0">No orders yet.</p>
+                }
+            </div>
+        </div>
+    </div>
+
+    <div class="col-12">
+        <div class="card table-card">
+            <div class="card-body pb-2"><h5 class="fw-bold mb-0">Top-selling vehicles</h5></div>
+            @if (Model.TopVehicles.Any())
+            {
+                <div class="table-responsive">
+                    <table class="table align-middle">
+                        <thead><tr><th>#</th><th>Vehicle</th><th class="text-center">Units</th><th class="text-end">Sales value</th></tr></thead>
+                        <tbody>
+                            @{ var rank = 1; }
+                            @foreach (var (name, units, amount) in Model.TopVehicles)
+                            {
+                                <tr><td class="ma-mono">@(rank++)</td><td class="fw-semibold">@name</td><td class="text-center">@units</td><td class="text-end">PKR @amount.ToString("N0")</td></tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+            else
+            {
+                <div class="ma-empty"><div class="ma-empty-icon"><i class="ti ti-chart-bar"></i></div><h5>No sales data yet</h5><p>Reports fill in as customers place orders.</p></div>
+            }
+        </div>
+    </div>
+</div>

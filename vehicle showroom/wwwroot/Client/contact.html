@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=yes" name="viewport"/>
+<title>Contact Us | MOTION AUTO</title>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;family=Orbitron:wght@500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<!-- Font Awesome 6 -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet"/>
+<!-- Bootstrap 5 -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"/>
+<!-- AOS Cinematic Scroll -->
+<link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet"/>
+<link href="css/styles.css" rel="stylesheet"/>
+</head>
+<body><div class="cart-overlay" id="cartOverlay"></div><div class="cart-sidebar" id="cartSidebar">
+<div class="cart-header">
+<h3><i class="fas fa-shopping-cart me-2"></i> Your Cart</h3>
+<button aria-label="Close cart" class="cart-close" id="cartClose" type="button"><i class="fas fa-times"></i></button>
+</div>
+<div class="cart-items" id="cartItemsContainer"></div>
+<div class="cart-footer" id="cartFooter">
+<div class="cart-total">
+<span>Total:</span>
+<span class="text-red" id="cartTotal">$0</span>
+</div>
+<a class="btn-checkout-full checkout-trigger" href="javascript:void(0)"><i class="fas fa-credit-card me-2"></i> Proceed to Checkout</a>
+</div>
+</div>
+<!-- ========== CART OVERLAY ========== -->
+<!-- ========== CART SIDEBAR ========== -->
+<!-- ========== NAVBAR ========== -->
+<nav class="navbar-premium fixed-top">
+<div class="container">
+<a class="navbar-brand-premium" href="index.html"><i class="fas fa-steering-wheel"></i> MOTION<span class="text-red">AUTO</span></a>
+<ul class="navbar-nav-premium"><li><a class="nav-link-premium" href="index.html">Home</a></li><li><a class="nav-link-premium" href="showroom.html">Showroom</a></li><li><a class="nav-link-premium" href="newarrival.html">New Arrivals</a></li><li><a class="nav-link-premium" href="electric.html">Electric</a></li><li><a class="nav-link-premium active" href="contact.html">Contact</a></li></ul>
+<div class="navbar-actions">
+<a aria-label="Wishlist" class="icon-btn wishlist-btn" href="javascript:void(0)" title="Wishlist"><i class="fas fa-heart"></i></a>
+<a aria-label="Cart" class="icon-btn" href="javascript:void(0)" id="cartToggle" title="Cart"><i class="fas fa-shopping-cart"></i><span class="cart-count" id="cartCount">0</span></a>
+</div>
+<button aria-label="Open navigation" class="navbar-toggler-premium d-lg-none" data-bs-target="#mobileNav" data-bs-toggle="collapse" type="button"><span class="fas fa-bars"></span></button>
+</div>
+<div class="collapse d-lg-none mobile-nav-panel" id="mobileNav"><div class="container py-3"><a class="nav-link-premium d-block py-2" href="index.html">Home</a><a class="nav-link-premium d-block py-2" href="showroom.html">Showroom</a><a class="nav-link-premium d-block py-2" href="newarrival.html">New Arrivals</a><a class="nav-link-premium d-block py-2" href="electric.html">Electric</a><a class="nav-link-premium d-block py-2 active" href="contact.html">Contact</a></div></div>
+</nav>
+<!-- ========== PAGE HERO ========== -->
+<section class="page-hero d-flex align-items-center">
+<div class="page-hero-overlay"></div>
+<div class="container page-hero-content" data-aos="fade-up" data-aos-duration="1000">
+<nav aria-label="breadcrumb">
+<ol class="breadcrumb breadcrumb-custom">
+<li class="breadcrumb-item"><a href="index.html">Home</a></li>
+<li aria-current="page" class="breadcrumb-item active text-white">Contact</li>
+</ol>
+</nav>
+<h1 class="mb-3">GET IN <span class="text-red">TOUCH</span></h1>
+<p class="auto-style-2">Our team is ready to assist you. Visit our showroom or reach out online.</p>
+</div>
+</section>
+<!-- ========== CONTACT INFO CARDS ========== -->
+<div class="container auto-style-3" data-aos="fade-up" data-aos-delay="200">
+<div class="row g-4">
+<div class="col-md-4">
+<div class="contact-info-card">
+<i class="fas fa-map-marker-alt"></i>
+<h4>Visit Our Showroom</h4>
+<p>789 Grand Prix Avenue<br/>Motor City, MC 48202<br/>United States</p>
+</div>
+</div>
+<div class="col-md-4">
+<div class="contact-info-card">
+<i class="fas fa-phone-alt"></i>
+<h4>Call Us Directly</h4>
+<p><a href="tel:+18006472886">+1 (800) 647-2886</a></p>
+<p><a href="tel:+18006472887">+1 (800) 647-2887</a></p>
+<p class="auto-style-4">24/7 Support Available</p>
+</div>
+</div>
+<div class="col-md-4">
+<div class="contact-info-card">
+<i class="fas fa-envelope"></i>
+<h4>Email Us</h4>
+<p><a href="mailto:sales@motionauto.com">sales@motionauto.com</a></p>
+<p><a href="mailto:support@motionauto.com">support@motionauto.com</a></p>
+<p class="auto-style-4">We reply within 2 hours</p>
+</div>
+</div>
+</div>
+</div>
+<!-- ========== CONTACT FORM & MAP ========== -->
+<div class="container py-5">
+<div class="row g-4">
+<div class="col-lg-7" data-aos="fade-right">
+<div class="contact-form-wrapper">
+<h3 class="mb-4">SEND US A <span class="text-red">MESSAGE</span></h3>
+<div class="gold-divider"></div>
+<form id="contactForm">
+<div class="row g-3">
+<div class="col-md-6">
+<label>Full Name *</label>
+<input class="form-control-custom" placeholder="John Doe" required="" type="text"/>
+</div>
+<div class="col-md-6">
+<label>Email Address *</label>
+<input class="form-control-custom" placeholder="john@example.com" required="" type="email"/>
+</div>
+<div class="col-md-6">
+<label>Phone Number</label>
+<input class="form-control-custom" placeholder="+1 (555) 000-0000" type="tel"/>
+</div>
+<div class="col-md-6">
+<label>Subject *</label>
+<select class="form-control-custom" required="">
+<option value="">Select Subject</option>
+<option>General Inquiry</option>
+<option>Sales Question</option>
+<option>Test Drive Booking</option>
+<option>Service &amp; Maintenance</option>
+<option>Financing Options</option>
+<option>Other</option>
+</select>
+</div>
+<div class="col-12">
+<label>Your Message *</label>
+<textarea class="form-control-custom" placeholder="Tell us how we can help you..." required="" rows="5"></textarea>
+</div>
+<div class="col-12">
+<button class="btn-submit" type="submit"><i class="fas fa-paper-plane me-2"></i> Send Message</button>
+</div>
+</div>
+</form>
+</div>
+</div>
+<div class="col-lg-5" data-aos="fade-left">
+<div class="map-container mb-4">
+<iframe allowfullscreen="" loading="lazy" src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3151.8354345093747!2d144.95373531531699!3d-37.81627917975171!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x6ad642af0f11fd81%3A0xf577d2f5b1b1b1!2sGrand%20Prix%20Ave!5e0!3m2!1sen!2sus!4v1620000000000!5m2!1sen!2sus"></iframe>
+</div>
+<div class="hours-card">
+<h4 class="mb-3">BUSINESS <span class="text-red">HOURS</span></h4>
+<div class="hours-item">
+<span class="day">Monday - Friday</span>
+<span class="time">9:00 AM - 8:00 PM</span>
+</div>
+<div class="hours-item">
+<span class="day">Saturday</span>
+<span class="time">10:00 AM - 6:00 PM</span>
+</div>
+<div class="hours-item closed">
+<span class="day">Sunday</span>
+<span class="time">Closed</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- ========== TEAM SECTION ========== -->
+<div class="container py-5 contact-team-section" data-aos="fade-up">
+<div class="text-center mb-5">
+<h2 class="section-title">MEET OUR <span class="text-red">TEAM</span></h2>
+<div class="gold-divider mx-auto"></div>
+<p class="team-intro">Our dedicated specialists are here to provide you with an exceptional showroom experience.</p>
+</div>
+<div class="row g-4 align-items-stretch">
+<div class="col-md-4" data-aos="fade-up" data-aos-delay="0">
+<div class="team-member-card h-100">
+<div class="team-avatar"><i class="fas fa-user-tie"></i></div>
+<h5>Alexander Voss</h5>
+<p class="team-role">Sales Director</p>
+<a class="team-email" href="mailto:alex@motionauto.com">alex@motionauto.com</a>
+</div>
+</div>
+<div class="col-md-4" data-aos="fade-up" data-aos-delay="150">
+<div class="team-member-card h-100">
+<div class="team-avatar"><i class="fas fa-headset"></i></div>
+<h5>Isabella Chen</h5>
+<p class="team-role">Customer Experience</p>
+<a class="team-email" href="mailto:isabella@motionauto.com">isabella@motionauto.com</a>
+</div>
+</div>
+<div class="col-md-4" data-aos="fade-up" data-aos-delay="300">
+<div class="team-member-card h-100">
+<div class="team-avatar"><i class="fas fa-file-invoice-dollar"></i></div>
+<h5>Marcus Rivera</h5>
+<p class="team-role">Finance Specialist</p>
+<a class="team-email" href="mailto:marcus@motionauto.com">marcus@motionauto.com</a>
+</div>
+</div>
+</div>
+</div>
+<!-- ========== FOOTER ========== -->
+<footer class="site-footer pt-5 pb-3">
+<div class="container">
+<div class="row g-4 align-items-start">
+<div class="col-lg-4 col-md-6">
+<h3 class="footer-brand"><i class="fas fa-steering-wheel text-red me-2"></i> MOTION<span class="text-red">AUTO</span></h3>
+<p class="footer-copy">Luxury vehicle e-commerce showroom for premium, electric, and performance cars. Browse online, reserve instantly, or visit our flagship showroom.</p>
+<div class="footer-socials">
+<a aria-label="Facebook" href="javascript:void(0)"><i class="fab fa-facebook-f"></i></a>
+<a aria-label="Instagram" href="javascript:void(0)"><i class="fab fa-instagram"></i></a>
+<a aria-label="YouTube" href="javascript:void(0)"><i class="fab fa-youtube"></i></a>
+</div>
+</div>
+<div class="col-lg-2 col-md-6">
+<h5>Shop</h5>
+<ul class="footer-links">
+<li><a href="showroom.html">Showroom</a></li>
+<li><a href="newarrival.html">New Arrivals</a></li>
+<li><a href="electric.html">Electric Cars</a></li>
+<li><a class="checkout-trigger" href="javascript:void(0)">Cart / Checkout</a></li>
+</ul>
+</div>
+<div class="col-lg-3 col-md-6">
+<h5>Customer Care</h5>
+<ul class="footer-links">
+<li><a href="contact.html">Book a Visit</a></li>
+<li><a href="javascript:void(0)">Financing</a></li>
+<li><a href="javascript:void(0)">Warranty</a></li>
+<li><a href="javascript:void(0)">Order History</a></li>
+</ul>
+</div>
+<div class="col-lg-3 col-md-6">
+<h5>Contact</h5>
+<p class="footer-copy mb-2"><i class="fas fa-map-marker-alt text-red me-2"></i>789 Grand Prix Ave</p>
+<p class="footer-copy mb-2"><i class="fas fa-phone text-red me-2"></i>+1 800 647 2886</p>
+<p class="footer-copy mb-0"><i class="fas fa-envelope text-red me-2"></i>sales@motionauto.com</p>
+</div>
+</div>
+<div class="footer-bottom">© 2026 Motion Auto. All rights reserved. Built for premium vehicle e-commerce.</div>
+</div>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+<script src="js/main.js"></script></body>
+</html>

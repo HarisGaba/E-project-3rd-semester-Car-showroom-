@@ -1,0 +1,265 @@
+@model IEnumerable<vehicle_showroom.Models.Vehicle>
+
+<section class="page-hero d-flex align-items-center">
+
+    <div class="page-hero-overlay"></div>
+
+    <div class="container page-hero-content"
+         data-aos="fade-up"
+         data-aos-duration="1000">
+
+        <nav aria-label="breadcrumb">
+
+            <ol class="breadcrumb breadcrumb-custom">
+
+                <li class="breadcrumb-item">
+                    <a href="/Home/Index">Home</a>
+                </li>
+
+                <li aria-current="page"
+                    class="breadcrumb-item active text-white">
+                    Electric
+                </li>
+
+            </ol>
+
+        </nav>
+
+        <h1 class="mb-3">
+            ELECTRIC
+            <span class="text-electric">
+                REVOLUTION
+            </span>
+        </h1>
+
+        <p class="auto-style-2">
+            Zero emissions. Maximum performance. Discover the future of driving with our electric collection.
+        </p>
+
+    </div>
+
+</section>
+
+<div class="container auto-style-3"
+     data-aos="fade-up"
+     data-aos-delay="200">
+
+    <div class="ev-stats-section">
+
+        <div class="row g-3">
+
+            <div class="col-6 col-md-3">
+                <div class="ev-stat-item">
+                    <i class="fas fa-charging-station"></i>
+                    <h4>@(Model?.Count() ?? 0)+</h4>
+                    <p>EV Models Available</p>
+                </div>
+            </div>
+
+            <div class="col-6 col-md-3">
+                <div class="ev-stat-item">
+                    <i class="fas fa-bolt"></i>
+                    <h4>500mi</h4>
+                    <p>Max Range</p>
+                </div>
+            </div>
+
+            <div class="col-6 col-md-3">
+                <div class="ev-stat-item">
+                    <i class="fas fa-clock"></i>
+                    <h4>15min</h4>
+                    <p>Fast Charge 80%</p>
+                </div>
+            </div>
+
+            <div class="col-6 col-md-3">
+                <div class="ev-stat-item">
+                    <i class="fas fa-leaf"></i>
+                    <h4>0g</h4>
+                    <p>CO2 Emissions</p>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<div class="container py-4" data-aos="fade-up">
+
+    <div class="row g-4">
+
+        <div class="col-md-4">
+            <div class="ev-category-card">
+                <i class="fas fa-car-side"></i>
+                <h4>Electric Sedans</h4>
+                <p>Luxury and efficiency combined for the modern driver.</p>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="ev-category-card">
+                <i class="fas fa-truck"></i>
+                <h4>Electric SUVs</h4>
+                <p>Spacious, powerful, and ready for any adventure.</p>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="ev-category-card">
+                <i class="fas fa-flag-checkered"></i>
+                <h4>Electric Sports</h4>
+                <p>Instant torque. Breathtaking acceleration. Pure thrill.</p>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+<div class="container py-5">
+
+    <div class="d-flex justify-content-between align-items-center mb-4"
+         data-aos="fade-up">
+
+        <div>
+
+            <h2 class="section-title">
+                ELECTRIC
+                <span class="text-electric">
+                    COLLECTION
+                </span>
+            </h2>
+
+            <div class="gold-divider"></div>
+
+        </div>
+
+    </div>
+
+    <div class="row g-4">
+
+        @if (Model != null && Model.Any())
+        {
+            foreach (var vehicle in Model)
+            {
+                <div class="col-md-6 col-lg-4"
+                     data-aos="fade-up">
+
+                    <div class="vehicle-card">
+
+                        <div class="vehicle-img-wrapper">
+
+                            <img alt="@vehicle.VehicleName"
+                                 class="vehicle-img"
+                                 decoding="async"
+                                 loading="lazy"
+                                 src="@vehicle.DisplayImage" />
+
+                            <span class="price-badge">
+                                PKR @vehicle.Price.ToString("N0")
+                            </span>
+
+                            <span class="vehicle-badge-eco">
+                                Eco
+                            </span>
+
+                        </div>
+
+                        <div class="p-4 vehicle-card-body">
+
+                            <h5 class="text-white mb-2">
+                                @vehicle.VehicleName
+                            </h5>
+
+                            <div class="vehicle-specs">
+
+                                <span>
+                                    <i class="fas fa-charging-station"></i>
+                                    @vehicle.FuelType
+                                </span>
+
+                                <span>
+                                    <i class="fas fa-cog"></i>
+                                    @vehicle.Transmission
+                                </span>
+
+                                <span>
+                                    <i class="fas fa-car"></i>
+                                    @vehicle.Category
+                                </span>
+
+                            </div>
+
+                            <div class="d-flex justify-content-between align-items-center mt-3 vehicle-card-actions">
+
+                                <a class="btn-details-sm"
+                                   href="/Home/VehicleDetails/@vehicle.Id">
+                                    Details
+                                </a>
+
+                                <partial name="_AddToCartButton" model="vehicle" view-data='new ViewDataDictionary(ViewData) { ["Css"] = "btn-cart-sm" }' />
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+            }
+        }
+        else
+        {
+            <div class="col-12">
+
+                <div class="text-center py-5">
+
+                    <h4 class="text-white">
+                        No electric vehicles available
+                    </h4>
+
+                    <p class="text-muted">
+                        Electric vehicles added from admin panel will appear here.
+                    </p>
+
+                </div>
+
+            </div>
+        }
+
+    </div>
+
+</div>
+
+<div class="container py-5"
+     data-aos="fade-up">
+
+    <div class="bg-dark-panel rounded p-5 text-center">
+
+        <i class="fas fa-charging-station fa-4x text-electric mb-4"></i>
+
+        <h2 class="mb-3">
+            HOME
+            <span class="text-electric">
+                CHARGING
+            </span>
+            SOLUTIONS
+        </h2>
+
+        <p class="auto-style-5">
+            We offer professional home charging installation with every EV purchase.
+        </p>
+
+        <a class="btn-electric-solid"
+           href="javascript:void(0)">
+
+            <i class="fas fa-bolt me-2"></i>
+            Learn More
+
+        </a>
+
+    </div>
+
+</div>

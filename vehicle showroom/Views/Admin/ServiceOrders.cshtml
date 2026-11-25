@@ -1,0 +1,65 @@
+﻿@model List<vehicle_showroom.Models.ServiceRequest>
+@{
+    ViewData["Title"] = "Service Orders";
+    var status = ViewBag.Status as string;
+}
+
+<div class="ma-head">
+    <div>
+        <span class="ma-eyebrow">Aftercare</span>
+        <h1>Service orders</h1>
+        <p>Requests submitted from the website's Services page.</p>
+    </div>
+</div>
+
+<div class="ma-toolbar">
+    <div class="ma-seg">
+        <a asp-action="ServiceOrders" class="@(string.IsNullOrEmpty(status) ? "active" : "")">All</a>
+        @foreach (var s in ServiceStatuses.All)
+        {
+            <a asp-action="ServiceOrders" asp-route-status="@s" class="@(status == s ? "active" : "")">@s</a>
+        }
+    </div>
+</div>
+
+<div class="card table-card">
+    @if (Model.Any())
+    {
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+                <thead>
+                    <tr><th>Ref</th><th>Customer</th><th>Vehicle &amp; service</th><th>Message</th><th>Status</th><th style="min-width:220px">Update</th></tr>
+                </thead>
+                <tbody>
+                    @foreach (var request in Model)
+                    {
+                        <tr>
+                            <td><span class="ma-mono">SRV-@request.Id.ToString("0000")</span><br /><small class="text-muted text-nowrap">@request.RequestDate.ToString("dd MMM yyyy")</small></td>
+                            <td>
+                                <span class="fw-semibold">@request.CustomerName</span><br />
+                                <small class="text-muted">@request.PhoneNumber</small>
+                                @if (!string.IsNullOrEmpty(request.Email)) { <br /><small class="text-muted">@request.Email</small> }
+                            </td>
+                            <td>@request.VehicleName<br /><small class="text-muted">@request.ServiceType</small></td>
+                            <td style="max-width:320px;white-space:normal"><small>@request.Message</small></td>
+                            <td><span class="ma-pill ma-pill-@StatusStyle.For(request.Status)">@request.Status</span></td>
+                            <td>
+                                <form asp-action="UpdateServiceRequestStatus" method="post" class="d-flex gap-2">
+                                    <input type="hidden" name="id" value="@request.Id" />
+                                    <select name="status" class="form-select form-select-sm" aria-label="Status">
+                                        @foreach (var s in ServiceStatuses.All) { <option value="@s" selected="@(request.Status == s)">@s</option> }
+                                    </select>
+                                    <button type="submit" class="btn btn-sm btn-primary">Save</button>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+    else
+    {
+        <div class="ma-empty"><div class="ma-empty-icon"><i class="ti ti-tool"></i></div><h5>No service requests</h5><p>@(string.IsNullOrEmpty(status) ? "Requests from the website will appear here." : $"Nothing is currently {status.ToLower()}.")</p></div>
+    }
+</div>

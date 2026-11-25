@@ -1,0 +1,127 @@
+@model vehicle_showroom.Models.Vehicle
+@{
+    var isEdit = Model.Id > 0;
+}
+
+<form asp-action="@(isEdit ? "EditVehicle" : "AddVehicle")" asp-route-id="@(isEdit ? Model.Id : null)" method="post" enctype="multipart/form-data" novalidate>
+    <div class="row g-4">
+        <div class="col-xl-8">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="fw-bold mb-3">Vehicle details</h5>
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger py-2"></div>
+
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label asp-for="VehicleName" class="form-label"></label>
+                            <input asp-for="VehicleName" class="form-control" placeholder="e.g. BMW M4 Competition" />
+                            <span asp-validation-for="VehicleName" class="text-danger"></span>
+                        </div>
+                        <div class="col-md-3">
+                            <label asp-for="Brand" class="form-label"></label>
+                            <input asp-for="Brand" class="form-control" placeholder="BMW" />
+                            <span asp-validation-for="Brand" class="text-danger"></span>
+                        </div>
+                        <div class="col-md-3">
+                            <label asp-for="Model" class="form-label"></label>
+                            <input asp-for="Model" class="form-control" placeholder="M4" />
+                            <span asp-validation-for="Model" class="text-danger"></span>
+                        </div>
+
+                        <div class="col-md-4">
+                            <label asp-for="Category" class="form-label">Body type</label>
+                            <select asp-for="Category" class="form-select" asp-items="@(new SelectList(VehicleOptions.Categories))">
+                                <option value="">Select…</option>
+                            </select>
+                            <span asp-validation-for="Category" class="text-danger"></span>
+                        </div>
+                        <div class="col-md-4">
+                            <label asp-for="FuelType" class="form-label"></label>
+                            <select asp-for="FuelType" class="form-select" asp-items="@(new SelectList(VehicleOptions.FuelTypes))">
+                                <option value="">Select…</option>
+                            </select>
+                            <span asp-validation-for="FuelType" class="text-danger"></span>
+                        </div>
+                        <div class="col-md-4">
+                            <label asp-for="Transmission" class="form-label"></label>
+                            <select asp-for="Transmission" class="form-select" asp-items="@(new SelectList(VehicleOptions.Transmissions))">
+                                <option value="">Select…</option>
+                            </select>
+                            <span asp-validation-for="Transmission" class="text-danger"></span>
+                        </div>
+
+                        <div class="col-md-3">
+                            <label asp-for="Year" class="form-label"></label>
+                            <input asp-for="Year" class="form-control" min="1950" max="2100" />
+                            <span asp-validation-for="Year" class="text-danger"></span>
+                        </div>
+                        <div class="col-md-3">
+                            <label asp-for="Color" class="form-label"></label>
+                            <input asp-for="Color" class="form-control" placeholder="Frozen Black" />
+                            <span asp-validation-for="Color" class="text-danger"></span>
+                        </div>
+                        <div class="col-md-3">
+                            <label asp-for="Price" class="form-label">Price (PKR)</label>
+                            <input asp-for="Price" class="form-control" type="number" min="1" step="1" />
+                            <span asp-validation-for="Price" class="text-danger"></span>
+                        </div>
+                        <div class="col-md-3">
+                            <label asp-for="StockQuantity" class="form-label">Units in stock</label>
+                            <input asp-for="StockQuantity" class="form-control" type="number" min="0" />
+                            <span asp-validation-for="StockQuantity" class="text-danger"></span>
+                        </div>
+
+                        <div class="col-12">
+                            <label asp-for="Description" class="form-label"></label>
+                            <textarea asp-for="Description" class="form-control" rows="6" placeholder="Highlights, performance, interior, warranty…"></textarea>
+                            <span asp-validation-for="Description" class="text-danger"></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-xl-4">
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="fw-bold mb-3">Photo</h5>
+                    <img id="imagePreview" src="@Model.DisplayImage" class="w-100 rounded-3 mb-3" style="aspect-ratio:16/10;object-fit:cover;background:#f0efed" alt="Preview" />
+                    <input type="file" name="vehicleImage" id="vehicleImage" class="form-control" accept="image/jpeg,image/png,image/webp,image/avif" />
+                    <span class="text-danger d-block mt-1">@Html.ValidationMessage("vehicleImage")</span>
+                    <small class="text-muted d-block mt-2">JPG, PNG, WEBP or AVIF · up to 5 MB · 16:10 looks best.</small>
+
+                    @if (isEdit && !string.IsNullOrEmpty(Model.ImageUrl))
+                    {
+                        <div class="form-check mt-3">
+                            <input class="form-check-input" type="checkbox" name="removeImage" value="true" id="removeImage" />
+                            <label class="form-check-label" for="removeImage">Remove current photo</label>
+                        </div>
+                    }
+                </div>
+            </div>
+
+            <div class="card">
+                <div class="card-body">
+                    <h5 class="fw-bold mb-3">Visibility</h5>
+                    <div class="form-check form-switch">
+                        <input asp-for="IsFeatured" class="form-check-input" role="switch" />
+                        <label asp-for="IsFeatured" class="form-check-label">Feature on homepage</label>
+                    </div>
+                    <small class="text-muted d-block mt-2">Vehicles with 0 units are hidden from the website automatically.</small>
+                </div>
+            </div>
+
+            <div class="d-grid gap-2">
+                <button type="submit" class="btn btn-primary py-2">@(isEdit ? "Save changes" : "Add to inventory")</button>
+                <a asp-action="Vehicles" class="btn btn-light py-2">Cancel</a>
+            </div>
+        </div>
+    </div>
+</form>
+
+<script>
+    document.getElementById('vehicleImage').addEventListener('change', function (e) {
+        var file = e.target.files && e.target.files[0];
+        if (file) document.getElementById('imagePreview').src = URL.createObjectURL(file);
+    });
+</script>

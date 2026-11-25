@@ -1,0 +1,100 @@
+﻿@model vehicle_showroom.Models.ServiceRequest
+@{
+    ViewData["Title"] = "Services";
+    var offerings = new[]
+    {
+        ("fa-screwdriver-wrench", "Maintenance", "Engine inspection, oil service and full mechanical checks."),
+        ("fa-spray-can-sparkles", "Detailing", "Interior deep-clean, paint correction and ceramic finishing."),
+        ("fa-id-card", "Registration", "File review, verification and number-plate assistance."),
+        ("fa-truck-fast", "Delivery Prep", "Pre-delivery inspection and doorstep handover.")
+    };
+}
+
+<section class="page-hero d-flex align-items-center">
+    <div class="page-hero-overlay"></div>
+    <div class="container page-hero-content" data-aos="fade-up">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb breadcrumb-custom">
+                <li class="breadcrumb-item"><a asp-action="Index">Home</a></li>
+                <li aria-current="page" class="breadcrumb-item active text-white">Services</li>
+            </ol>
+        </nav>
+        <h1 class="mb-3">VEHICLE <span class="text-red">SERVICES</span></h1>
+        <p class="auto-style-2">Showroom-grade aftercare, booked in a minute.</p>
+    </div>
+</section>
+
+<div class="container py-5">
+    <div class="row g-4">
+        <div class="col-lg-5">
+            <span class="ma-kicker">Aftercare</span>
+            <h2 class="h3 text-white mt-2 mb-4">Premium after-sales care</h2>
+            <div class="row g-3">
+                @foreach (var (icon, title, text) in offerings)
+                {
+                    <div class="col-sm-6 col-lg-12">
+                        <div class="ma-tile d-flex gap-3">
+                            <i class="fas @icon text-gold fs-5 mt-1"></i>
+                            <div>
+                                <strong>@title</strong>
+                                <p class="text-muted small mb-0 mt-1">@text</p>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        </div>
+
+        <div class="col-lg-7">
+            <div class="ma-panel p-4 p-md-5">
+                <span class="ma-kicker">Request service</span>
+                <h2 class="h4 text-white mt-2 mb-4">Tell us what you need</h2>
+
+                <form asp-controller="Home" asp-action="SubmitServiceRequest" method="post" novalidate>
+                    <div asp-validation-summary="ModelOnly"></div>
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label asp-for="CustomerName" class="form-label"></label>
+                            <input asp-for="CustomerName" class="form-control" autocomplete="name" placeholder="Your full name" />
+                            <span asp-validation-for="CustomerName"></span>
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="PhoneNumber" class="form-label"></label>
+                            <input asp-for="PhoneNumber" class="form-control" autocomplete="tel" placeholder="0300-0000000" />
+                            <span asp-validation-for="PhoneNumber"></span>
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="Email" class="form-label">Email (optional)</label>
+                            <input asp-for="Email" type="email" class="form-control" autocomplete="email" placeholder="you@example.com" />
+                            <span asp-validation-for="Email"></span>
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="VehicleName" class="form-label"></label>
+                            <input asp-for="VehicleName" class="form-control" placeholder="e.g. BMW M4 2024" />
+                            <span asp-validation-for="VehicleName"></span>
+                        </div>
+                        <div class="col-12">
+                            <label asp-for="ServiceType" class="form-label"></label>
+                            <select asp-for="ServiceType" class="form-select" asp-items="@(new SelectList(ServiceRequest.ServiceTypes))">
+                                <option value="">Select a service</option>
+                            </select>
+                            <span asp-validation-for="ServiceType"></span>
+                        </div>
+                        <div class="col-12">
+                            <label asp-for="Message" class="form-label">Details</label>
+                            <textarea asp-for="Message" class="form-control" rows="5" placeholder="Preferred date, symptoms, or anything we should know"></textarea>
+                            <span asp-validation-for="Message"></span>
+                        </div>
+                        <div class="col-12">
+                            <button type="submit" class="btn btn-red-solid px-5"><i class="fas fa-paper-plane me-2"></i> Submit Request</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

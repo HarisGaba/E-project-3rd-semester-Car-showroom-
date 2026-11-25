@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Purchase Orders | AutoSphere Showroom Admin</title>
+  <link rel="shortcut icon" type="image/png" href="./assets/images/logos/favicon.png" />
+  <link rel="stylesheet" href="./assets/css/styles.min.css" />
+  <link rel="stylesheet" href="./assets/css/icons/tabler-icons/tabler-icons.css" />
+  <link rel="stylesheet" href="./assets/css/showroom-admin.css" />
+</head>
+<body>
+  <div class="page-wrapper" id="main-wrapper" data-layout="vertical" data-navbarbg="skin6" data-sidebartype="full" data-sidebar-position="fixed" data-header-position="fixed">
+    
+    <aside class="left-sidebar">
+      <div>
+        <div class="brand-logo d-flex align-items-center justify-content-between px-4 py-3">
+          <a href="./index.html" class="d-flex align-items-center gap-3 text-decoration-none">
+            <span class="brand-badge"><i class="ti ti-car-suv"></i></span>
+            <span><span class="logo-text d-block">AutoSphere</span><span class="logo-sub d-block">Showroom Admin</span></span>
+          </a>
+          <div class="close-btn d-xl-none d-block sidebartoggler cursor-pointer" id="sidebarCollapse"><i class="ti ti-x fs-6"></i></div>
+        </div>
+        <nav class="sidebar-nav scroll-sidebar" data-simplebar="">
+          <ul id="sidebarnav">
+            <li class="nav-small-cap"><iconify-icon icon="solar:menu-dots-linear" class="nav-small-cap-icon fs-4"></iconify-icon><span class="hide-menu">Operations</span></li>
+            <li class="sidebar-item"><a class="sidebar-link " href="./index.html" aria-expanded="false"><i class="ti ti-layout-dashboard"></i><span class="hide-menu">Dashboard</span></a></li>
+<li class="sidebar-item"><a class="sidebar-link " href="./vehicles.html" aria-expanded="false"><i class="ti ti-car"></i><span class="hide-menu">Vehicles</span></a></li>
+<li class="sidebar-item"><a class="sidebar-link active" href="./purchase-orders.html" aria-expanded="false"><i class="ti ti-file-plus"></i><span class="hide-menu">Purchase Orders</span></a></li>
+<li class="sidebar-item"><a class="sidebar-link " href="./vehicle-registration.html" aria-expanded="false"><i class="ti ti-id"></i><span class="hide-menu">Vehicle Registration</span></a></li>
+<li class="sidebar-item"><a class="sidebar-link " href="./customers.html" aria-expanded="false"><i class="ti ti-users"></i><span class="hide-menu">Customers</span></a></li>
+<li class="sidebar-item"><a class="sidebar-link " href="./sales-orders.html" aria-expanded="false"><i class="ti ti-receipt"></i><span class="hide-menu">Sales Orders</span></a></li>
+<li class="sidebar-item"><a class="sidebar-link " href="./service-orders.html" aria-expanded="false"><i class="ti ti-tools"></i><span class="hide-menu">Service Orders</span></a></li>
+<li class="sidebar-item"><a class="sidebar-link " href="./billing.html" aria-expanded="false"><i class="ti ti-file-invoice"></i><span class="hide-menu">Billing & Invoices</span></a></li>
+<li class="sidebar-item"><a class="sidebar-link " href="./employees.html" aria-expanded="false"><i class="ti ti-user-star"></i><span class="hide-menu">Employees</span></a></li>
+<li class="sidebar-item"><a class="sidebar-link " href="./reports.html" aria-expanded="false"><i class="ti ti-chart-bar"></i><span class="hide-menu">Reports</span></a></li>
+<li class="sidebar-item"><a class="sidebar-link " href="./users-roles.html" aria-expanded="false"><i class="ti ti-shield-lock"></i><span class="hide-menu">Users & Roles</span></a></li>
+            <li><span class="sidebar-divider lg"></span></li>
+            <li class="sidebar-item"><a class="sidebar-link" href="../index.html" aria-expanded="false"><i class="ti ti-world"></i><span class="hide-menu">View Website</span></a></li>
+            <li class="sidebar-item"><a class="sidebar-link" href="#" aria-expanded="false"><i class="ti ti-logout"></i><span class="hide-menu">Logout</span></a></li>
+          </ul>
+        </nav>
+      </div>
+    </aside>
+    <div class="body-wrapper">
+      <header class="app-header"><nav class="navbar navbar-expand-lg navbar-light">
+        <ul class="navbar-nav"><li class="nav-item d-block d-xl-none"><a class="nav-link sidebartoggler" id="headerCollapse" href="javascript:void(0)"><i class="ti ti-menu-2"></i></a></li></ul>
+        <div class="navbar-collapse justify-content-end px-0" id="navbarNav">
+          <ul class="navbar-nav flex-row ms-auto align-items-center justify-content-end gap-3">
+            <li class="d-none d-md-block"><span class="topbar-note"><i class="ti ti-building-store me-1"></i>Vehicle Showroom Management System</span></li>
+            <li class="nav-item position-relative"><a class="nav-link" href="javascript:void(0)"><i class="ti ti-bell fs-5"></i><span class="notification-dot"></span></a></li>
+            <li class="nav-item dropdown"><a class="nav-link" href="javascript:void(0)" id="drop2" data-bs-toggle="dropdown" aria-expanded="false"><img src="./assets/images/profile/user-1.jpg" alt="Admin" width="35" height="35" class="rounded-circle"></a>
+              <div class="dropdown-menu dropdown-menu-end dropdown-menu-animate-up" aria-labelledby="drop2"><div class="message-body"><a href="#" class="d-flex align-items-center gap-2 dropdown-item"><i class="ti ti-user fs-6"></i><p class="mb-0 fs-3">Admin Profile</p></a><a href="#" class="d-flex align-items-center gap-2 dropdown-item"><i class="ti ti-settings fs-6"></i><p class="mb-0 fs-3">Settings</p></a><a href="#" class="btn btn-outline-primary mx-3 mt-2 d-block">Logout</a></div></div>
+            </li>
+          </ul>
+        </div>
+      </nav></header>
+      <div class="body-wrapper-inner"><div class="container-fluid">
+        
+<div class="page-header mb-4"><span class="module-kicker text-white-50">Dealer Procurement</span><h1 class="text-white mb-2">Purchase Orders</h1><p class="mb-0">Record vehicle purchases from company, quantity, purchase price and order date.</p></div>
+<div class="card premium-card"><div class="card-body"><div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4"><div class="input-group search-box"><span class="input-group-text bg-white border-end-0"><i class="ti ti-search"></i></span><input class="form-control border-start-0" placeholder="Search records..."></div><div class="d-flex gap-2"><button class="btn btn-soft"><i class="ti ti-filter me-1"></i>Filter</button><button class="btn btn-showroom"><i class="ti ti-plus me-1"></i>Create PO</button></div></div><div class="table-responsive"><table class="table align-middle"><thead><tr><th>PO No</th><th>Vehicle</th><th>Brand</th><th>Quantity</th><th>Order Date</th><th>Amount</th><th>Action</th></tr></thead><tbody><tr><td>PO-1001</td><td>Toyota Corolla</td><td>Toyota</td><td>4</td><td>09 Jun 2026</td><td>PKR 28,800,000</td></tr><tr><td>PO-1002</td><td>Honda Civic</td><td>Honda</td><td>2</td><td>09 Jun 2026</td><td>PKR 17,800,000</td></tr><tr><td>PO-1003</td><td>Suzuki Swift</td><td>Suzuki</td><td>5</td><td>08 Jun 2026</td><td>PKR 24,000,000</td></tr></tbody></table></div></div></div>
+        <div class="py-4 text-center"><p class="footer-clean mb-0">AutoSphere Showroom Admin Panel — Inventory, sales, service and billing operations.</p></div>
+      </div></div>
+    </div>
+  </div>
+  <script src="./assets/libs/jquery/dist/jquery.min.js"></script>
+  <script src="./assets/libs/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="./assets/js/sidebarmenu.js"></script>
+  <script src="./assets/js/app.min.js"></script>
+  <script src="./assets/libs/apexcharts/dist/apexcharts.min.js"></script>
+  <script src="./assets/libs/simplebar/dist/simplebar.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/iconify-icon@1.0.8/dist/iconify-icon.min.js"></script>
+  
+</body></html>

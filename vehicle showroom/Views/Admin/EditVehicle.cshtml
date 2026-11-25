@@ -1,0 +1,22 @@
+@model vehicle_showroom.Models.Vehicle
+@{
+    ViewData["Title"] = "Edit Vehicle";
+}
+
+<div class="ma-head">
+    <div>
+        <span class="ma-eyebrow">Inventory</span>
+        <h1>Edit @Model.VehicleName</h1>
+        <p>Added @Model.CreatedAt.ToString("dd MMM yyyy") · ID @Model.Id</p>
+    </div>
+    <a asp-controller="Home" asp-action="VehicleDetails" asp-route-id="@Model.Id" target="_blank" rel="noopener" class="btn btn-light">
+        <i class="ti ti-external-link me-1"></i> View on website
+    </a>
+</div>
+
+<partial name="_VehicleForm" model="Model" />
+
+@section Scripts {
+    <script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
+    <script src="~/lib/jquery-validation-unobtrusive/dist/jquery.validate.unobtrusive.min.js"></script>
+}

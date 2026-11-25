@@ -1,0 +1,128 @@
+﻿@model vehicle_showroom.ViewModels.DashboardViewModel
+@{
+    ViewData["Title"] = "Dashboard";
+    var isAdmin = User.IsInRole("Admin");
+    var hour = DateTime.Now.Hour;
+    var greeting = hour < 12 ? "Good morning" : hour < 18 ? "Good afternoon" : "Good evening";
+
+    var stats = new List<(string Icon, string Value, string Label, string Hint, string Href, bool Dark)>
+    {
+        ("ti-car", Model.TotalVehicles.ToString("N0"), "Units in stock", $"{Model.LowStockVehicles} low / out of stock", isAdmin ? "/Admin/Vehicles" : "", false),
+        ("ti-receipt", Model.TotalOrders.ToString("N0"), "Sales orders", $"{Model.PendingOrders} awaiting confirmation", "/Admin/SalesOrders", false),
+        ("ti-tool", Model.OpenServiceRequests.ToString("N0"), "Open service requests", "Pending or in progress", "/Admin/ServiceOrders", false)
+    };
+
+    if (isAdmin)
+    {
+        stats.Insert(0, ("ti-currency-dollar", "PKR " + Model.Revenue.ToString("N0"), "Revenue collected", $"{Model.PendingBills} unpaid invoices", "/Admin/Billing", true));
+        stats.Add(("ti-users", Model.TotalCustomers.ToString("N0"), "Customers", "Registered accounts", "/Admin/Customers", false));
+    }
+}
+
+<div class="card ma-hero-card">
+    <div class="card-body p-4 p-md-5 d-flex flex-wrap justify-content-between align-items-center gap-3">
+        <div>
+            <span class="ma-eyebrow">@DateTime.Now.ToString("dddd, dd MMMM")</span>
+            <h2 class="mt-2 mb-1">@greeting.</h2>
+            <p class="mb-0 text-white-50">
+                @if (Model.PendingOrders > 0)
+                {
+                    <text>@Model.PendingOrders order@(Model.PendingOrders == 1 ? " needs" : "s need") confirmation today.</text>
+                }
+                else
+                {
+                    <text>All orders are confirmed. Nice work.</text>
+                }
+            </p>
+        </div>
+        <div class="d-flex flex-wrap gap-2">
+            <a asp-action="SalesOrders" asp-route-status="Pending" class="btn btn-gold">Review pending orders</a>
+            @if (isAdmin)
+            {
+                <a asp-action="AddVehicle" class="btn btn-outline-light"><i class="ti ti-plus me-1"></i> Add vehicle</a>
+            }
+        </div>
+    </div>
+</div>
+
+<div class="row g-3 mb-1">
+    @foreach (var s in stats)
+    {
+        <div class="col-sm-6 col-xl">
+            <a href="@(string.IsNullOrEmpty(s.Href) ? "#" : s.Href)" class="card h-100 text-decoration-none mb-0">
+                <div class="card-body ma-stat">
+                    <span class="ma-stat-icon @(s.Dark ? "dark" : "")"><i class="ti @s.Icon"></i></span>
+                    <div class="min-w-0">
+                        <div class="ma-stat-value text-truncate">@s.Value</div>
+                        <div class="ma-stat-label">@s.Label</div>
+                        <div class="ma-stat-hint">@s.Hint</div>
+                    </div>
+                </div>
+            </a>
+        </div>
+    }
+</div>
+
+<div class="row g-4 mt-1">
+    <div class="col-xl-8">
+        <div class="card table-card">
+            <div class="card-body d-flex justify-content-between align-items-center pb-2">
+                <h5 class="fw-bold mb-0">Recent orders</h5>
+                <a asp-action="SalesOrders" class="btn btn-sm btn-light">View all</a>
+            </div>
+            @if (Model.RecentOrders.Any())
+            {
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle">
+                        <thead><tr><th>Order</th><th>Customer</th><th>Vehicle</th><th class="text-end">Amount</th><th>Status</th></tr></thead>
+                        <tbody>
+                            @foreach (var order in Model.RecentOrders)
+                            {
+                                <tr>
+                                    <td class="ma-mono">@order.OrderNumber</td>
+                                    <td>@order.CustomerName<br /><small class="text-muted">@order.OrderDate.ToString("dd MMM, HH:mm")</small></td>
+                                    <td>@order.Vehicle.VehicleName</td>
+                                    <td class="text-end text-nowrap">PKR @order.TotalAmount.ToString("N0")</td>
+                                    <td><span class="ma-pill ma-pill-@StatusStyle.For(order.OrderStatus)">@order.OrderStatus</span></td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            }
+            else
+            {
+                <div class="ma-empty"><div class="ma-empty-icon"><i class="ti ti-receipt"></i></div><h5>No orders yet</h5><p>Customer checkouts will show up here.</p></div>
+            }
+        </div>
+    </div>
+
+    <div class="col-xl-4">
+        <div class="card">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <h5 class="fw-bold mb-0">Latest stock</h5>
+                    @if (isAdmin) { <a asp-action="Vehicles" class="btn btn-sm btn-light">Inventory</a> }
+                </div>
+                @if (Model.LatestVehicles.Any())
+                {
+                    foreach (var vehicle in Model.LatestVehicles)
+                    {
+                        <div class="d-flex align-items-center gap-3 py-2">
+                            <img src="@vehicle.DisplayImage" class="ma-thumb" alt="" />
+                            <div class="flex-grow-1 min-w-0">
+                                <div class="fw-semibold text-truncate">@vehicle.VehicleName</div>
+                                <small class="text-muted">PKR @vehicle.Price.ToString("N0")</small>
+                            </div>
+                            <span class="ma-pill ma-pill-@(vehicle.InStock ? "success" : "danger")">@vehicle.StockQuantity</span>
+                        </div>
+                    }
+                }
+                else
+                {
+                    <p class="text-muted mb-0">No vehicles added yet.</p>
+                }
+            </div>
+        </div>
+    </div>
+</div>

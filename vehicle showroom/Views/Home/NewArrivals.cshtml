@@ -1,0 +1,117 @@
+@model IEnumerable<vehicle_showroom.Models.Vehicle>
+
+<section class="page-hero d-flex align-items-center">
+    <div class="page-hero-overlay"></div>
+
+    <div class="container page-hero-content" data-aos="fade-up" data-aos-duration="1000">
+        <nav aria-label="breadcrumb">
+            <ol class="breadcrumb breadcrumb-custom">
+                <li class="breadcrumb-item">
+                    <a href="/Home/Index">Home</a>
+                </li>
+
+                <li aria-current="page" class="breadcrumb-item active text-white">
+                    New Arrivals
+                </li>
+            </ol>
+        </nav>
+
+        <h1 class="mb-3">
+            FRESH <span class="text-red">ARRIVALS</span>
+        </h1>
+
+        <p class="auto-style-2">
+            Be the first to own the latest vehicles added to our showroom inventory.
+        </p>
+    </div>
+</section>
+
+<div class="container py-5">
+    <div class="d-flex justify-content-between align-items-center mb-4" data-aos="fade-up">
+        <div>
+            <h2 class="section-title">
+                LATEST <span class="text-red">COLLECTION</span>
+            </h2>
+
+            <div class="gold-divider"></div>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        @if (Model != null && Model.Any())
+        {
+            foreach (var vehicle in Model)
+            {
+                <div class="col-md-6 col-lg-4" data-aos="fade-up">
+                    <div class="vehicle-card">
+                        <div class="vehicle-img-wrapper">
+                            <img alt="@vehicle.VehicleName"
+                                 class="vehicle-img"
+                                 decoding="async"
+                                 loading="lazy"
+                                 src="@vehicle.DisplayImage" />
+
+                            <span class="price-badge">
+                                PKR @vehicle.Price.ToString("N0")
+                            </span>
+
+                            <span class="vehicle-badge-new">
+                                New
+                            </span>
+                        </div>
+
+                        <div class="p-4 vehicle-card-body">
+                            <h5 class="text-white mb-2">
+                                @vehicle.VehicleName
+                            </h5>
+
+                            <div class="vehicle-specs">
+                                <span>
+                                    <i class="fas fa-gas-pump"></i>
+                                    @vehicle.FuelType
+                                </span>
+
+                                <span>
+                                    <i class="fas fa-cog"></i>
+                                    @vehicle.Transmission
+                                </span>
+
+                                <span>
+                                    <i class="fas fa-car"></i>
+                                    @vehicle.Category
+                                </span>
+                            </div>
+
+                            <div class="d-flex justify-content-between align-items-center mt-3 vehicle-card-actions">
+                                <a class="btn-details-sm"
+                                   href="/Home/VehicleDetails/@vehicle.Id">
+                                    Details
+                                </a>
+
+                                <partial name="_AddToCartButton" model="vehicle" view-data='new ViewDataDictionary(ViewData) { ["Css"] = "btn-cart-sm" }' />
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        }
+        else
+        {
+            <div class="col-12">
+                <div class="text-center py-5 bg-dark-panel rounded">
+                    <h4 class="text-white">
+                        No new arrivals available
+                    </h4>
+
+                    <p class="text-muted">
+                        Vehicles added from admin panel will appear here.
+                    </p>
+
+                    <a href="/Home/Showroom" class="btn btn-red-solid mt-3">
+                        Browse Showroom
+                    </a>
+                </div>
+            </div>
+        }
+    </div>
+</div>

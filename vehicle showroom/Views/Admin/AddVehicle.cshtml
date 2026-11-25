@@ -1,0 +1,19 @@
+﻿@model vehicle_showroom.Models.Vehicle
+@{
+    ViewData["Title"] = "Add Vehicle";
+}
+
+<div class="ma-head">
+    <div>
+        <span class="ma-eyebrow">Inventory</span>
+        <h1>Add vehicle</h1>
+        <p>New stock appears on the website as soon as it has at least one unit.</p>
+    </div>
+</div>
+
+<partial name="_VehicleForm" model="Model" />
+
+@section Scripts {
+    <script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
+    <script src="~/lib/jquery-validation-unobtrusive/dist/jquery.validate.unobtrusive.min.js"></script>
+}

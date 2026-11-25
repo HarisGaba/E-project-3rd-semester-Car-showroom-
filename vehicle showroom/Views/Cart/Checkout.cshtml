@@ -1,0 +1,78 @@
+﻿@model vehicle_showroom.ViewModels.CheckoutViewModel
+@{
+    ViewData["Title"] = "Checkout";
+}
+
+<div class="container py-5">
+    <span class="ma-kicker">Secure checkout</span>
+    <h1 class="h2 text-white mt-2 mb-4">Complete your reservation</h1>
+
+    <form asp-action="PlaceOrder" method="post" novalidate>
+        <div class="row g-4">
+            <div class="col-lg-7">
+                <div class="ma-panel p-4 p-md-5">
+                    <h2 class="h5 text-white mb-1">Your details</h2>
+                    <p class="text-muted mb-4">Our sales team will call to confirm your order, registration and delivery.</p>
+
+                    <div asp-validation-summary="ModelOnly"></div>
+
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label asp-for="CustomerName" class="form-label"></label>
+                            <input asp-for="CustomerName" class="form-control" autocomplete="name" placeholder="As on your CNIC" />
+                            <span asp-validation-for="CustomerName"></span>
+                        </div>
+                        <div class="col-md-6">
+                            <label asp-for="PhoneNumber" class="form-label"></label>
+                            <input asp-for="PhoneNumber" class="form-control" autocomplete="tel" placeholder="0300-0000000" />
+                            <span asp-validation-for="PhoneNumber"></span>
+                        </div>
+                        <div class="col-12">
+                            <label asp-for="Address" class="form-label"></label>
+                            <textarea asp-for="Address" class="form-control" rows="4" autocomplete="street-address" placeholder="House, street, area and city"></textarea>
+                            <span asp-validation-for="Address"></span>
+                        </div>
+                    </div>
+
+                    <div class="ma-tile mt-4 d-flex gap-3 align-items-start">
+                        <i class="fas fa-shield-halved text-gold mt-1"></i>
+                        <div class="small text-muted">
+                            No payment is taken online. Your vehicles are reserved as soon as you place the order,
+                            and you can cancel any time before it's confirmed.
+                        </div>
+                    </div>
+
+                    <div class="d-flex flex-wrap gap-3 mt-4">
+                        <button type="submit" class="btn btn-red-solid px-5"><i class="fas fa-check me-2"></i> Place Order</button>
+                        <a asp-action="Index" class="btn btn-gold-outline">Back to Cart</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-5">
+                <div class="ma-panel p-4" style="position:sticky;top:110px">
+                    <span class="ma-kicker">Order summary</span>
+                    <div class="mt-2">
+                        @foreach (var item in Model.Items)
+                        {
+                            <div class="d-flex gap-3 align-items-center py-3 border-bottom ma-divider">
+                                <img src="@item.Vehicle.DisplayImage" width="88" class="rounded-3" style="aspect-ratio:16/10;object-fit:cover" alt="@item.Vehicle.VehicleName" />
+                                <div class="flex-grow-1 min-w-0">
+                                    <div class="text-white fw-semibold text-truncate">@item.Vehicle.VehicleName</div>
+                                    <small class="text-muted">Qty @item.Quantity × PKR @item.Vehicle.Price.ToString("N0")</small>
+                                </div>
+                                <strong class="text-white text-nowrap">PKR @((item.Vehicle.Price * item.Quantity).ToString("N0"))</strong>
+                            </div>
+                        }
+                    </div>
+                    <div class="ma-summary-row mt-2"><span>Payment</span><span class="ma-pill ma-pill-warning">Pay at showroom</span></div>
+                    <div class="ma-summary-total"><span class="text-muted">Total</span><strong>PKR @Model.Total.ToString("N0")</strong></div>
+                </div>
+            </div>
+        </div>
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,854 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "C:\\Users\\HP\\Downloads\\vehicle showroom\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{8729CFC5-D095-986F-D67F-8D55D26325ED}|vehicle showroom\\vehicle showroom.csproj|c:\\users\\hp\\downloads\\vehicle showroom\\vehicle showroom\\views\\shared\\_clientlayout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{8729CFC5-D095-986F-D67F-8D55D26325ED}|vehicle showroom\\vehicle showroom.csproj|solutionrelative:vehicle showroom\\views\\shared\\_clientlayout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8729CFC5-D095-986F-D67F-8D55D26325ED}|vehicle showroom\\vehicle showroom.csproj|c:\\users\\hp\\downloads\\vehicle showroom\\vehicle showroom\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8729CFC5-D095-986F-D67F-8D55D26325ED}|vehicle showroom\\vehicle showroom.csproj|solutionrelative:vehicle showroom\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8729CFC5-D095-986F-D67F-8D55D26325ED}|vehicle showroom\\vehicle showroom.csproj|c:\\users\\hp\\downloads\\vehicle showroom\\vehicle showroom\\views\\admin\\serviceorders.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{8729CFC5-D095-986F-D67F-8D55D26325ED}|vehicle showroom\\vehicle showroom.csproj|solutionrelative:vehicle showroom\\views\\admin\\serviceorders.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8729CFC5-D095-986F-D67F-8D55D26325ED}|vehicle showroom\\vehicle showroom.csproj|c:\\users\\hp\\downloads\\vehicle showroom\\vehicle showroom\\controllers\\admincontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8729CFC5-D095-986F-D67F-8D55D26325ED}|vehicle showroom\\vehicle showroom.csproj|solutionrelative:vehicle showroom\\controllers\\admincontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8729CFC5-D095-986F-D67F-8D55D26325ED}|vehicle showroom\\vehicle showroom.csproj|c:\\users\\hp\\downloads\\vehicle showroom\\vehicle showroom\\views\\home\\servicerequestsuccess.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{8729CFC5-D095-986F-D67F-8D55D26325ED}|vehicle showroom\\vehicle showroom.csproj|solutionrelative:vehicle showroom\\views\\home\\servicerequestsuccess.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8729CFC5-D095-986F-D67F-8D55D26325ED}|vehicle showroom\\vehicle showroom.csproj|c:\\users\\hp\\downloads\\vehicle showroom\\vehicle showroom\\views\\home\\services.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{8729CFC5-D095-986F-D67F-8D55D26325ED}|vehicle showroom\\vehicle showroom.csproj|solutionrelative:vehicle showroom\\views\\home\\services.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8729CFC5-D095-986F-D67F-8D55D26325ED}|vehicle showroom\\vehicle showroom.csproj|c:\\users\\hp\\downloads\\vehicle showroom\\vehicle showroom\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8729CFC5-D095-986F-D67F-8D55D26325ED}|vehicle showroom\\vehicle showroom.csproj|solutionrelative:vehicle showroom\\controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8729CFC5-D095-986F-D67F-8D55D26325ED}|vehicle showroom\\vehicle showroom.csproj|c:\\users\\hp\\downloads\\vehicle showroom\\vehicle showroom\\areas\\identity\\data\\vehicleshowroomcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8729CFC5-D095-986F-D67F-8D55D26325ED}|vehicle showroom\\vehicle showroom.csproj|solutionrelative:vehicle showroom\\areas\\identity\\data\\vehicleshowroomcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8729CFC5-D095-986F-D67F-8D55D26325ED}|vehicle showroom\\vehicle showroom.csproj|c:\\users\\hp\\downloads\\vehicle showroom\\vehicle showroom\\models\\servicerequest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8729CFC5-D095-986F-D67F-8D55D26325ED}|vehicle showroom\\vehicle showroom.csproj|solutionrelative:vehicle showroom\\models\\servicerequest.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8729CFC5-D095-986F-D67F-8D55D26325ED}|vehicle showroom\\vehicle showroom.csproj|c:\\users\\hp\\downloads\\vehicle showroom\\vehicle showroom\\views\\shared\\_adminlayout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{8729CFC5-D095-986F-D67F-8D55D26325ED}|vehicle showroom\\vehicle showroom.csproj|solutionrelative:vehicle showroom\\views\\shared\\_adminlayout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8729CFC5-D095-986F-D67F-8D55D26325ED}|vehicle showroom\\vehicle showroom.csproj|c:\\users\\hp\\downloads\\vehicle showroom\\vehicle showroom\\views\\admin\\employees.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{8729CFC5-D095-986F-D67F-8D55D26325ED}|vehicle showroom\\vehicle showroom.csproj|solutionrelative:vehicle showroom\\views\\admin\\employees.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8729CFC5-D095-986F-D67F-8D55D26325ED}|vehicle showroom\\vehicle showroom.csproj|c:\\users\\hp\\downloads\\vehicle showroom\\vehicle showroom\\areas\\identity\\data\\applicationuser.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8729CFC5-D095-986F-D67F-8D55D26325ED}|vehicle showroom\\vehicle showroom.csproj|solutionrelative:vehicle showroom\\areas\\identity\\data\\applicationuser.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8729CFC5-D095-986F-D67F-8D55D26325ED}|vehicle showroom\\vehicle showroom.csproj|c:\\users\\hp\\downloads\\vehicle showroom\\vehicle showroom\\views\\admin\\reports.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{8729CFC5-D095-986F-D67F-8D55D26325ED}|vehicle showroom\\vehicle showroom.csproj|solutionrelative:vehicle showroom\\views\\admin\\reports.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8729CFC5-D095-986F-D67F-8D55D26325ED}|vehicle showroom\\vehicle showroom.csproj|c:\\users\\hp\\downloads\\vehicle showroom\\vehicle showroom\\views\\admin\\dashboard.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{8729CFC5-D095-986F-D67F-8D55D26325ED}|vehicle showroom\\vehicle showroom.csproj|solutionrelative:vehicle showroom\\views\\admin\\dashboard.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8729CFC5-D095-986F-D67F-8D55D26325ED}|vehicle showroom\\vehicle showroom.csproj|c:\\users\\hp\\downloads\\vehicle showroom\\vehicle showroom\\controllers\\cartcontroller.cs.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8729CFC5-D095-986F-D67F-8D55D26325ED}|vehicle showroom\\vehicle showroom.csproj|solutionrelative:vehicle showroom\\controllers\\cartcontroller.cs.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8729CFC5-D095-986F-D67F-8D55D26325ED}|vehicle showroom\\vehicle showroom.csproj|c:\\users\\hp\\downloads\\vehicle showroom\\vehicle showroom\\views\\admin\\vehicles.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{8729CFC5-D095-986F-D67F-8D55D26325ED}|vehicle showroom\\vehicle showroom.csproj|solutionrelative:vehicle showroom\\views\\admin\\vehicles.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8729CFC5-D095-986F-D67F-8D55D26325ED}|vehicle showroom\\vehicle showroom.csproj|c:\\users\\hp\\downloads\\vehicle showroom\\vehicle showroom\\views\\admin\\vehicleregistration.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{8729CFC5-D095-986F-D67F-8D55D26325ED}|vehicle showroom\\vehicle showroom.csproj|solutionrelative:vehicle showroom\\views\\admin\\vehicleregistration.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8729CFC5-D095-986F-D67F-8D55D26325ED}|vehicle showroom\\vehicle showroom.csproj|c:\\users\\hp\\downloads\\vehicle showroom\\vehicle showroom\\views\\cart\\ordersuccess.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{8729CFC5-D095-986F-D67F-8D55D26325ED}|vehicle showroom\\vehicle showroom.csproj|solutionrelative:vehicle showroom\\views\\cart\\ordersuccess.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8729CFC5-D095-986F-D67F-8D55D26325ED}|vehicle showroom\\vehicle showroom.csproj|c:\\users\\hp\\downloads\\vehicle showroom\\vehicle showroom\\wwwroot\\client\\css\\styles.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
+      "RelativeMoniker": "D:0:0:{8729CFC5-D095-986F-D67F-8D55D26325ED}|vehicle showroom\\vehicle showroom.csproj|solutionrelative:vehicle showroom\\wwwroot\\client\\css\\styles.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8729CFC5-D095-986F-D67F-8D55D26325ED}|vehicle showroom\\vehicle showroom.csproj|c:\\users\\hp\\downloads\\vehicle showroom\\vehicle showroom\\views\\cart\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{8729CFC5-D095-986F-D67F-8D55D26325ED}|vehicle showroom\\vehicle showroom.csproj|solutionrelative:vehicle showroom\\views\\cart\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8729CFC5-D095-986F-D67F-8D55D26325ED}|vehicle showroom\\vehicle showroom.csproj|c:\\users\\hp\\downloads\\vehicle showroom\\vehicle showroom\\wwwroot\\client\\js\\main.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{8729CFC5-D095-986F-D67F-8D55D26325ED}|vehicle showroom\\vehicle showroom.csproj|solutionrelative:vehicle showroom\\wwwroot\\client\\js\\main.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8729CFC5-D095-986F-D67F-8D55D26325ED}|vehicle showroom\\vehicle showroom.csproj|c:\\users\\hp\\downloads\\vehicle showroom\\vehicle showroom\\views\\home\\contact.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{8729CFC5-D095-986F-D67F-8D55D26325ED}|vehicle showroom\\vehicle showroom.csproj|solutionrelative:vehicle showroom\\views\\home\\contact.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8729CFC5-D095-986F-D67F-8D55D26325ED}|vehicle showroom\\vehicle showroom.csproj|c:\\users\\hp\\downloads\\vehicle showroom\\vehicle showroom\\views\\home\\electric.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{8729CFC5-D095-986F-D67F-8D55D26325ED}|vehicle showroom\\vehicle showroom.csproj|solutionrelative:vehicle showroom\\views\\home\\electric.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8729CFC5-D095-986F-D67F-8D55D26325ED}|vehicle showroom\\vehicle showroom.csproj|c:\\users\\hp\\downloads\\vehicle showroom\\vehicle showroom\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{8729CFC5-D095-986F-D67F-8D55D26325ED}|vehicle showroom\\vehicle showroom.csproj|solutionrelative:vehicle showroom\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8729CFC5-D095-986F-D67F-8D55D26325ED}|vehicle showroom\\vehicle showroom.csproj|c:\\users\\hp\\downloads\\vehicle showroom\\vehicle showroom\\views\\home\\newarrivals.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{8729CFC5-D095-986F-D67F-8D55D26325ED}|vehicle showroom\\vehicle showroom.csproj|solutionrelative:vehicle showroom\\views\\home\\newarrivals.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8729CFC5-D095-986F-D67F-8D55D26325ED}|vehicle showroom\\vehicle showroom.csproj|c:\\users\\hp\\downloads\\vehicle showroom\\vehicle showroom\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{8729CFC5-D095-986F-D67F-8D55D26325ED}|vehicle showroom\\vehicle showroom.csproj|solutionrelative:vehicle showroom\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8729CFC5-D095-986F-D67F-8D55D26325ED}|vehicle showroom\\vehicle showroom.csproj|c:\\users\\hp\\downloads\\vehicle showroom\\vehicle showroom\\views\\home\\showroom.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{8729CFC5-D095-986F-D67F-8D55D26325ED}|vehicle showroom\\vehicle showroom.csproj|solutionrelative:vehicle showroom\\views\\home\\showroom.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8729CFC5-D095-986F-D67F-8D55D26325ED}|vehicle showroom\\vehicle showroom.csproj|c:\\users\\hp\\downloads\\vehicle showroom\\vehicle showroom\\views\\home\\vehicledetails.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{8729CFC5-D095-986F-D67F-8D55D26325ED}|vehicle showroom\\vehicle showroom.csproj|solutionrelative:vehicle showroom\\views\\home\\vehicledetails.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8729CFC5-D095-986F-D67F-8D55D26325ED}|vehicle showroom\\vehicle showroom.csproj|c:\\users\\hp\\downloads\\vehicle showroom\\vehicle showroom\\views\\cart\\trackorder.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{8729CFC5-D095-986F-D67F-8D55D26325ED}|vehicle showroom\\vehicle showroom.csproj|solutionrelative:vehicle showroom\\views\\cart\\trackorder.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8729CFC5-D095-986F-D67F-8D55D26325ED}|vehicle showroom\\vehicle showroom.csproj|c:\\users\\hp\\downloads\\vehicle showroom\\vehicle showroom\\views\\cart\\myorders.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{8729CFC5-D095-986F-D67F-8D55D26325ED}|vehicle showroom\\vehicle showroom.csproj|solutionrelative:vehicle showroom\\views\\cart\\myorders.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8729CFC5-D095-986F-D67F-8D55D26325ED}|vehicle showroom\\vehicle showroom.csproj|c:\\users\\hp\\downloads\\vehicle showroom\\vehicle showroom\\views\\admin\\purchaseorders.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{8729CFC5-D095-986F-D67F-8D55D26325ED}|vehicle showroom\\vehicle showroom.csproj|solutionrelative:vehicle showroom\\views\\admin\\purchaseorders.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8729CFC5-D095-986F-D67F-8D55D26325ED}|vehicle showroom\\vehicle showroom.csproj|c:\\users\\hp\\downloads\\vehicle showroom\\vehicle showroom\\views\\admin\\billing.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{8729CFC5-D095-986F-D67F-8D55D26325ED}|vehicle showroom\\vehicle showroom.csproj|solutionrelative:vehicle showroom\\views\\admin\\billing.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8729CFC5-D095-986F-D67F-8D55D26325ED}|vehicle showroom\\vehicle showroom.csproj|c:\\users\\hp\\downloads\\vehicle showroom\\vehicle showroom\\views\\admin\\salesorders.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{8729CFC5-D095-986F-D67F-8D55D26325ED}|vehicle showroom\\vehicle showroom.csproj|solutionrelative:vehicle showroom\\views\\admin\\salesorders.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8729CFC5-D095-986F-D67F-8D55D26325ED}|vehicle showroom\\vehicle showroom.csproj|c:\\users\\hp\\downloads\\vehicle showroom\\vehicle showroom\\views\\admin\\customers.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{8729CFC5-D095-986F-D67F-8D55D26325ED}|vehicle showroom\\vehicle showroom.csproj|solutionrelative:vehicle showroom\\views\\admin\\customers.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8729CFC5-D095-986F-D67F-8D55D26325ED}|vehicle showroom\\vehicle showroom.csproj|c:\\users\\hp\\downloads\\vehicle showroom\\vehicle showroom\\views\\cart\\checkout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{8729CFC5-D095-986F-D67F-8D55D26325ED}|vehicle showroom\\vehicle showroom.csproj|solutionrelative:vehicle showroom\\views\\cart\\checkout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8729CFC5-D095-986F-D67F-8D55D26325ED}|vehicle showroom\\vehicle showroom.csproj|c:\\users\\hp\\downloads\\vehicle showroom\\vehicle showroom\\wwwroot\\client\\index.html||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{8729CFC5-D095-986F-D67F-8D55D26325ED}|vehicle showroom\\vehicle showroom.csproj|solutionrelative:vehicle showroom\\wwwroot\\client\\index.html||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8729CFC5-D095-986F-D67F-8D55D26325ED}|vehicle showroom\\vehicle showroom.csproj|c:\\users\\hp\\downloads\\vehicle showroom\\vehicle showroom\\views\\admin\\usersroles.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{8729CFC5-D095-986F-D67F-8D55D26325ED}|vehicle showroom\\vehicle showroom.csproj|solutionrelative:vehicle showroom\\views\\admin\\usersroles.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8729CFC5-D095-986F-D67F-8D55D26325ED}|vehicle showroom\\vehicle showroom.csproj|c:\\users\\hp\\downloads\\vehicle showroom\\vehicle showroom\\models\\order.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8729CFC5-D095-986F-D67F-8D55D26325ED}|vehicle showroom\\vehicle showroom.csproj|solutionrelative:vehicle showroom\\models\\order.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8729CFC5-D095-986F-D67F-8D55D26325ED}|vehicle showroom\\vehicle showroom.csproj|c:\\users\\hp\\downloads\\vehicle showroom\\vehicle showroom\\models\\cartitem.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8729CFC5-D095-986F-D67F-8D55D26325ED}|vehicle showroom\\vehicle showroom.csproj|solutionrelative:vehicle showroom\\models\\cartitem.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8729CFC5-D095-986F-D67F-8D55D26325ED}|vehicle showroom\\vehicle showroom.csproj|c:\\users\\hp\\downloads\\vehicle showroom\\vehicle showroom\\wwwroot\\admin\\vehicles.html||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{8729CFC5-D095-986F-D67F-8D55D26325ED}|vehicle showroom\\vehicle showroom.csproj|solutionrelative:vehicle showroom\\wwwroot\\admin\\vehicles.html||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8729CFC5-D095-986F-D67F-8D55D26325ED}|vehicle showroom\\vehicle showroom.csproj|c:\\users\\hp\\downloads\\vehicle showroom\\vehicle showroom\\views\\admin\\addvehicle.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{8729CFC5-D095-986F-D67F-8D55D26325ED}|vehicle showroom\\vehicle showroom.csproj|solutionrelative:vehicle showroom\\views\\admin\\addvehicle.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8729CFC5-D095-986F-D67F-8D55D26325ED}|vehicle showroom\\vehicle showroom.csproj|c:\\users\\hp\\downloads\\vehicle showroom\\vehicle showroom\\models\\vehicle.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8729CFC5-D095-986F-D67F-8D55D26325ED}|vehicle showroom\\vehicle showroom.csproj|solutionrelative:vehicle showroom\\models\\vehicle.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8729CFC5-D095-986F-D67F-8D55D26325ED}|vehicle showroom\\vehicle showroom.csproj|c:\\users\\hp\\downloads\\vehicle showroom\\vehicle showroom\\areas\\identity\\pages\\account\\login.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8729CFC5-D095-986F-D67F-8D55D26325ED}|vehicle showroom\\vehicle showroom.csproj|solutionrelative:vehicle showroom\\areas\\identity\\pages\\account\\login.cshtml.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8729CFC5-D095-986F-D67F-8D55D26325ED}|vehicle showroom\\vehicle showroom.csproj|c:\\users\\hp\\downloads\\vehicle showroom\\vehicle showroom\\views\\shared\\_loginpartial.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{8729CFC5-D095-986F-D67F-8D55D26325ED}|vehicle showroom\\vehicle showroom.csproj|solutionrelative:vehicle showroom\\views\\shared\\_loginpartial.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8729CFC5-D095-986F-D67F-8D55D26325ED}|vehicle showroom\\vehicle showroom.csproj|c:\\users\\hp\\downloads\\vehicle showroom\\vehicle showroom\\wwwroot\\admin\\index.html||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{8729CFC5-D095-986F-D67F-8D55D26325ED}|vehicle showroom\\vehicle showroom.csproj|solutionrelative:vehicle showroom\\wwwroot\\admin\\index.html||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8729CFC5-D095-986F-D67F-8D55D26325ED}|vehicle showroom\\vehicle showroom.csproj|c:\\users\\hp\\downloads\\vehicle showroom\\vehicle showroom\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{8729CFC5-D095-986F-D67F-8D55D26325ED}|vehicle showroom\\vehicle showroom.csproj|solutionrelative:vehicle showroom\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8729CFC5-D095-986F-D67F-8D55D26325ED}|vehicle showroom\\vehicle showroom.csproj|c:\\users\\hp\\downloads\\vehicle showroom\\vehicle showroom\\migrations\\20260610210255_updatevehiclefields.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8729CFC5-D095-986F-D67F-8D55D26325ED}|vehicle showroom\\vehicle showroom.csproj|solutionrelative:vehicle showroom\\migrations\\20260610210255_updatevehiclefields.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8729CFC5-D095-986F-D67F-8D55D26325ED}|vehicle showroom\\vehicle showroom.csproj|c:\\users\\hp\\downloads\\vehicle showroom\\vehicle showroom\\migrations\\20260610202109_addvehiclestable.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8729CFC5-D095-986F-D67F-8D55D26325ED}|vehicle showroom\\vehicle showroom.csproj|solutionrelative:vehicle showroom\\migrations\\20260610202109_addvehiclestable.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8729CFC5-D095-986F-D67F-8D55D26325ED}|vehicle showroom\\vehicle showroom.csproj|c:\\users\\hp\\downloads\\vehicle showroom\\vehicle showroom\\migrations\\20260611191859_addorderstable.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8729CFC5-D095-986F-D67F-8D55D26325ED}|vehicle showroom\\vehicle showroom.csproj|solutionrelative:vehicle showroom\\migrations\\20260611191859_addorderstable.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8729CFC5-D095-986F-D67F-8D55D26325ED}|vehicle showroom\\vehicle showroom.csproj|c:\\users\\hp\\downloads\\vehicle showroom\\vehicle showroom\\migrations\\20260611185938_addcartitemstable.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8729CFC5-D095-986F-D67F-8D55D26325ED}|vehicle showroom\\vehicle showroom.csproj|solutionrelative:vehicle showroom\\migrations\\20260611185938_addcartitemstable.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8729CFC5-D095-986F-D67F-8D55D26325ED}|vehicle showroom\\vehicle showroom.csproj|c:\\users\\hp\\downloads\\vehicle showroom\\vehicle showroom\\migrations\\20260615200758_addservicerequests.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8729CFC5-D095-986F-D67F-8D55D26325ED}|vehicle showroom\\vehicle showroom.csproj|solutionrelative:vehicle showroom\\migrations\\20260615200758_addservicerequests.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8729CFC5-D095-986F-D67F-8D55D26325ED}|vehicle showroom\\vehicle showroom.csproj|c:\\users\\hp\\downloads\\vehicle showroom\\vehicle showroom\\migrations\\20260615191510_addemployeefieldstousers.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8729CFC5-D095-986F-D67F-8D55D26325ED}|vehicle showroom\\vehicle showroom.csproj|solutionrelative:vehicle showroom\\migrations\\20260615191510_addemployeefieldstousers.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 3,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "Services.cshtml",
+              "DocumentMoniker": "C:\\Users\\HP\\Downloads\\vehicle showroom\\vehicle showroom\\Views\\Home\\Services.cshtml",
+              "RelativeDocumentMoniker": "vehicle showroom\\Views\\Home\\Services.cshtml",
+              "ToolTip": "C:\\Users\\HP\\Downloads\\vehicle showroom\\vehicle showroom\\Views\\Home\\Services.cshtml",
+              "RelativeToolTip": "vehicle showroom\\Views\\Home\\Services.cshtml",
+              "ViewState": "AgIAAIgAAAAAAAAAAAAYwJgAAAASAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-15T20:14:42.864Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "AdminController.cs",
+              "DocumentMoniker": "C:\\Users\\HP\\Downloads\\vehicle showroom\\vehicle showroom\\Controllers\\AdminController.cs",
+              "RelativeDocumentMoniker": "vehicle showroom\\Controllers\\AdminController.cs",
+              "ToolTip": "C:\\Users\\HP\\Downloads\\vehicle showroom\\vehicle showroom\\Controllers\\AdminController.cs",
+              "RelativeToolTip": "vehicle showroom\\Controllers\\AdminController.cs",
+              "ViewState": "AgIAAMMBAAAAAAAAAAAYwNQBAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-09T20:47:41.12Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "ServiceOrders.cshtml",
+              "DocumentMoniker": "C:\\Users\\HP\\Downloads\\vehicle showroom\\vehicle showroom\\Views\\Admin\\ServiceOrders.cshtml",
+              "RelativeDocumentMoniker": "vehicle showroom\\Views\\Admin\\ServiceOrders.cshtml",
+              "ToolTip": "C:\\Users\\HP\\Downloads\\vehicle showroom\\vehicle showroom\\Views\\Admin\\ServiceOrders.cshtml",
+              "RelativeToolTip": "vehicle showroom\\Views\\Admin\\ServiceOrders.cshtml",
+              "ViewState": "AgIAAAIBAAAAAAAAAAAYwBYBAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-09T21:10:36.335Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "_ClientLayout.cshtml",
+              "DocumentMoniker": "C:\\Users\\HP\\Downloads\\vehicle showroom\\vehicle showroom\\Views\\Shared\\_ClientLayout.cshtml",
+              "RelativeDocumentMoniker": "vehicle showroom\\Views\\Shared\\_ClientLayout.cshtml",
+              "ToolTip": "C:\\Users\\HP\\Downloads\\vehicle showroom\\vehicle showroom\\Views\\Shared\\_ClientLayout.cshtml",
+              "RelativeToolTip": "vehicle showroom\\Views\\Shared\\_ClientLayout.cshtml",
+              "ViewState": "AgIAAIsBAAAAAAAAAAAYwJoBAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-09T07:23:37.803Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 50,
+              "Title": "20260615200758_AddServiceRequests.cs",
+              "DocumentMoniker": "C:\\Users\\HP\\Downloads\\vehicle showroom\\vehicle showroom\\Migrations\\20260615200758_AddServiceRequests.cs",
+              "RelativeDocumentMoniker": "vehicle showroom\\Migrations\\20260615200758_AddServiceRequests.cs",
+              "ToolTip": "C:\\Users\\HP\\Downloads\\vehicle showroom\\vehicle showroom\\Migrations\\20260615200758_AddServiceRequests.cs",
+              "RelativeToolTip": "vehicle showroom\\Migrations\\20260615200758_AddServiceRequests.cs",
+              "ViewState": "AgIAABwAAAAAAAAAAAAgwAoAAAAIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-15T20:07:59.224Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "ServiceRequest.cs",
+              "DocumentMoniker": "C:\\Users\\HP\\Downloads\\vehicle showroom\\vehicle showroom\\Models\\ServiceRequest.cs",
+              "RelativeDocumentMoniker": "vehicle showroom\\Models\\ServiceRequest.cs",
+              "ToolTip": "C:\\Users\\HP\\Downloads\\vehicle showroom\\vehicle showroom\\Models\\ServiceRequest.cs",
+              "RelativeToolTip": "vehicle showroom\\Models\\ServiceRequest.cs",
+              "ViewState": "AgIAAAQAAAAAAAAAAAAYwA8AAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-15T20:04:04.752Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\HP\\Downloads\\vehicle showroom\\vehicle showroom\\Program.cs",
+              "RelativeDocumentMoniker": "vehicle showroom\\Program.cs",
+              "ToolTip": "C:\\Users\\HP\\Downloads\\vehicle showroom\\vehicle showroom\\Program.cs",
+              "RelativeToolTip": "vehicle showroom\\Program.cs",
+              "ViewState": "AgIAABQAAAAAAAAAAAAIwB0AAAA1AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-09T06:45:41.615Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "ServiceRequestSuccess.cshtml",
+              "DocumentMoniker": "C:\\Users\\HP\\Downloads\\vehicle showroom\\vehicle showroom\\Views\\Home\\ServiceRequestSuccess.cshtml",
+              "RelativeDocumentMoniker": "vehicle showroom\\Views\\Home\\ServiceRequestSuccess.cshtml",
+              "ToolTip": "C:\\Users\\HP\\Downloads\\vehicle showroom\\vehicle showroom\\Views\\Home\\ServiceRequestSuccess.cshtml",
+              "RelativeToolTip": "vehicle showroom\\Views\\Home\\ServiceRequestSuccess.cshtml",
+              "ViewState": "AgIAAA0AAAAAAAAAAAAYwB8AAAAOAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-15T20:18:05.097Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "_AdminLayout.cshtml",
+              "DocumentMoniker": "C:\\Users\\HP\\Downloads\\vehicle showroom\\vehicle showroom\\Views\\Shared\\_AdminLayout.cshtml",
+              "RelativeDocumentMoniker": "vehicle showroom\\Views\\Shared\\_AdminLayout.cshtml",
+              "ToolTip": "C:\\Users\\HP\\Downloads\\vehicle showroom\\vehicle showroom\\Views\\Shared\\_AdminLayout.cshtml",
+              "RelativeToolTip": "vehicle showroom\\Views\\Shared\\_AdminLayout.cshtml",
+              "ViewState": "AgIAANYAAAAAAAAAAAAYwOoAAAAHAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-09T19:52:53.567Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "HomeController.cs",
+              "DocumentMoniker": "C:\\Users\\HP\\Downloads\\vehicle showroom\\vehicle showroom\\Controllers\\HomeController.cs",
+              "RelativeDocumentMoniker": "vehicle showroom\\Controllers\\HomeController.cs",
+              "ToolTip": "C:\\Users\\HP\\Downloads\\vehicle showroom\\vehicle showroom\\Controllers\\HomeController.cs",
+              "RelativeToolTip": "vehicle showroom\\Controllers\\HomeController.cs",
+              "ViewState": "AgIAAG8AAAAAAAAAAAAkwHsAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-09T21:19:49.881Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "Employees.cshtml",
+              "DocumentMoniker": "C:\\Users\\HP\\Downloads\\vehicle showroom\\vehicle showroom\\Views\\Admin\\Employees.cshtml",
+              "RelativeDocumentMoniker": "vehicle showroom\\Views\\Admin\\Employees.cshtml",
+              "ToolTip": "C:\\Users\\HP\\Downloads\\vehicle showroom\\vehicle showroom\\Views\\Admin\\Employees.cshtml",
+              "RelativeToolTip": "vehicle showroom\\Views\\Admin\\Employees.cshtml",
+              "ViewState": "AgIAAAQBAAAAAAAAAAAYwBABAAAnAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-09T21:11:01.834Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "VehicleShowroomContext.cs",
+              "DocumentMoniker": "C:\\Users\\HP\\Downloads\\vehicle showroom\\vehicle showroom\\Areas\\Identity\\Data\\VehicleShowroomContext.cs",
+              "RelativeDocumentMoniker": "vehicle showroom\\Areas\\Identity\\Data\\VehicleShowroomContext.cs",
+              "ToolTip": "C:\\Users\\HP\\Downloads\\vehicle showroom\\vehicle showroom\\Areas\\Identity\\Data\\VehicleShowroomContext.cs",
+              "RelativeToolTip": "vehicle showroom\\Areas\\Identity\\Data\\VehicleShowroomContext.cs",
+              "ViewState": "AgIAABQAAAAAAAAAAADwvyEAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-10T20:16:40.056Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 51,
+              "Title": "20260615191510_AddEmployeeFieldsToUsers.cs",
+              "DocumentMoniker": "C:\\Users\\HP\\Downloads\\vehicle showroom\\vehicle showroom\\Migrations\\20260615191510_AddEmployeeFieldsToUsers.cs",
+              "RelativeDocumentMoniker": "vehicle showroom\\Migrations\\20260615191510_AddEmployeeFieldsToUsers.cs",
+              "ToolTip": "C:\\Users\\HP\\Downloads\\vehicle showroom\\vehicle showroom\\Migrations\\20260615191510_AddEmployeeFieldsToUsers.cs",
+              "RelativeToolTip": "vehicle showroom\\Migrations\\20260615191510_AddEmployeeFieldsToUsers.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-15T19:15:11.749Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "ApplicationUser.cs",
+              "DocumentMoniker": "C:\\Users\\HP\\Downloads\\vehicle showroom\\vehicle showroom\\Areas\\Identity\\Data\\ApplicationUser.cs",
+              "RelativeDocumentMoniker": "vehicle showroom\\Areas\\Identity\\Data\\ApplicationUser.cs",
+              "ToolTip": "C:\\Users\\HP\\Downloads\\vehicle showroom\\vehicle showroom\\Areas\\Identity\\Data\\ApplicationUser.cs",
+              "RelativeToolTip": "vehicle showroom\\Areas\\Identity\\Data\\ApplicationUser.cs",
+              "ViewState": "AgIAAAUAAAAAAAAAAAAxwA8AAAAuAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-15T19:12:33.025Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 14,
+              "Title": "CartController.cs.cs",
+              "DocumentMoniker": "C:\\Users\\HP\\Downloads\\vehicle showroom\\vehicle showroom\\Controllers\\CartController.cs.cs",
+              "RelativeDocumentMoniker": "vehicle showroom\\Controllers\\CartController.cs.cs",
+              "ToolTip": "C:\\Users\\HP\\Downloads\\vehicle showroom\\vehicle showroom\\Controllers\\CartController.cs.cs",
+              "RelativeToolTip": "vehicle showroom\\Controllers\\CartController.cs.cs",
+              "ViewState": "AgIAAPAAAAAAAAAAAAAYwAQBAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-11T19:02:52.143Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 15,
+              "Title": "Vehicles.cshtml",
+              "DocumentMoniker": "C:\\Users\\HP\\Downloads\\vehicle showroom\\vehicle showroom\\Views\\Admin\\Vehicles.cshtml",
+              "RelativeDocumentMoniker": "vehicle showroom\\Views\\Admin\\Vehicles.cshtml",
+              "ToolTip": "C:\\Users\\HP\\Downloads\\vehicle showroom\\vehicle showroom\\Views\\Admin\\Vehicles.cshtml",
+              "RelativeToolTip": "vehicle showroom\\Views\\Admin\\Vehicles.cshtml",
+              "ViewState": "AgIAAGEBAAAAAAAAAAAYwHEBAAAYAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-09T21:07:55.326Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 13,
+              "Title": "Dashboard.cshtml",
+              "DocumentMoniker": "C:\\Users\\HP\\Downloads\\vehicle showroom\\vehicle showroom\\Views\\Admin\\Dashboard.cshtml",
+              "RelativeDocumentMoniker": "vehicle showroom\\Views\\Admin\\Dashboard.cshtml",
+              "ToolTip": "C:\\Users\\HP\\Downloads\\vehicle showroom\\vehicle showroom\\Views\\Admin\\Dashboard.cshtml",
+              "RelativeToolTip": "vehicle showroom\\Views\\Admin\\Dashboard.cshtml",
+              "ViewState": "AgIAAPoAAAAAAAAAAAAYwP4AAAASAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-09T20:50:09.924Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 12,
+              "Title": "Reports.cshtml",
+              "DocumentMoniker": "C:\\Users\\HP\\Downloads\\vehicle showroom\\vehicle showroom\\Views\\Admin\\Reports.cshtml",
+              "RelativeDocumentMoniker": "vehicle showroom\\Views\\Admin\\Reports.cshtml",
+              "ToolTip": "C:\\Users\\HP\\Downloads\\vehicle showroom\\vehicle showroom\\Views\\Admin\\Reports.cshtml",
+              "RelativeToolTip": "vehicle showroom\\Views\\Admin\\Reports.cshtml",
+              "ViewState": "AgIAAGsAAAAAAAAAAAAYwH8AAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-09T21:11:13.548Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 16,
+              "Title": "VehicleRegistration.cshtml",
+              "DocumentMoniker": "C:\\Users\\HP\\Downloads\\vehicle showroom\\vehicle showroom\\Views\\Admin\\VehicleRegistration.cshtml",
+              "RelativeDocumentMoniker": "vehicle showroom\\Views\\Admin\\VehicleRegistration.cshtml",
+              "ToolTip": "C:\\Users\\HP\\Downloads\\vehicle showroom\\vehicle showroom\\Views\\Admin\\VehicleRegistration.cshtml",
+              "RelativeToolTip": "vehicle showroom\\Views\\Admin\\VehicleRegistration.cshtml",
+              "ViewState": "AgIAAIgAAAAAAAAAAAAYwJwAAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-09T21:10:01.071Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 17,
+              "Title": "OrderSuccess.cshtml",
+              "DocumentMoniker": "C:\\Users\\HP\\Downloads\\vehicle showroom\\vehicle showroom\\Views\\Cart\\OrderSuccess.cshtml",
+              "RelativeDocumentMoniker": "vehicle showroom\\Views\\Cart\\OrderSuccess.cshtml",
+              "ToolTip": "C:\\Users\\HP\\Downloads\\vehicle showroom\\vehicle showroom\\Views\\Cart\\OrderSuccess.cshtml",
+              "RelativeToolTip": "vehicle showroom\\Views\\Cart\\OrderSuccess.cshtml",
+              "ViewState": "AgIAAAcBAAAAAAAAAAAwwB0BAAAIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-11T19:28:52.861Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 18,
+              "Title": "styles.css",
+              "DocumentMoniker": "C:\\Users\\HP\\Downloads\\vehicle showroom\\vehicle showroom\\wwwroot\\Client\\css\\styles.css",
+              "RelativeDocumentMoniker": "vehicle showroom\\wwwroot\\Client\\css\\styles.css",
+              "ToolTip": "C:\\Users\\HP\\Downloads\\vehicle showroom\\vehicle showroom\\wwwroot\\Client\\css\\styles.css",
+              "RelativeToolTip": "vehicle showroom\\wwwroot\\Client\\css\\styles.css",
+              "ViewState": "AgIAAEQTAAAAAAAAAAAwwFoTAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
+              "WhenOpened": "2026-06-14T20:32:10.204Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 22,
+              "Title": "Electric.cshtml",
+              "DocumentMoniker": "C:\\Users\\HP\\Downloads\\vehicle showroom\\vehicle showroom\\Views\\Home\\Electric.cshtml",
+              "RelativeDocumentMoniker": "vehicle showroom\\Views\\Home\\Electric.cshtml",
+              "ToolTip": "C:\\Users\\HP\\Downloads\\vehicle showroom\\vehicle showroom\\Views\\Home\\Electric.cshtml",
+              "RelativeToolTip": "vehicle showroom\\Views\\Home\\Electric.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-11T18:48:07.709Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 29,
+              "Title": "MyOrders.cshtml",
+              "DocumentMoniker": "C:\\Users\\HP\\Downloads\\vehicle showroom\\vehicle showroom\\Views\\Cart\\MyOrders.cshtml",
+              "RelativeDocumentMoniker": "vehicle showroom\\Views\\Cart\\MyOrders.cshtml",
+              "ToolTip": "C:\\Users\\HP\\Downloads\\vehicle showroom\\vehicle showroom\\Views\\Cart\\MyOrders.cshtml",
+              "RelativeToolTip": "vehicle showroom\\Views\\Cart\\MyOrders.cshtml",
+              "ViewState": "AgIAAHwAAAAAAAAAAAAYwJAAAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-12T20:40:19.843Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 20,
+              "Title": "main.js",
+              "DocumentMoniker": "C:\\Users\\HP\\Downloads\\vehicle showroom\\vehicle showroom\\wwwroot\\Client\\js\\main.js",
+              "RelativeDocumentMoniker": "vehicle showroom\\wwwroot\\Client\\js\\main.js",
+              "ToolTip": "C:\\Users\\HP\\Downloads\\vehicle showroom\\vehicle showroom\\wwwroot\\Client\\js\\main.js",
+              "RelativeToolTip": "vehicle showroom\\wwwroot\\Client\\js\\main.js",
+              "ViewState": "AgIAAHkAAAAAAAAAAAAkwIUAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
+              "WhenOpened": "2026-06-14T18:49:54.017Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 19,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\HP\\Downloads\\vehicle showroom\\vehicle showroom\\Views\\Cart\\Index.cshtml",
+              "RelativeDocumentMoniker": "vehicle showroom\\Views\\Cart\\Index.cshtml",
+              "ToolTip": "C:\\Users\\HP\\Downloads\\vehicle showroom\\vehicle showroom\\Views\\Cart\\Index.cshtml",
+              "RelativeToolTip": "vehicle showroom\\Views\\Cart\\Index.cshtml",
+              "ViewState": "AgIAALIAAAAAAAAAAAAYwM8AAAAIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-11T19:04:23.364Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 27,
+              "Title": "VehicleDetails.cshtml",
+              "DocumentMoniker": "C:\\Users\\HP\\Downloads\\vehicle showroom\\vehicle showroom\\Views\\Home\\VehicleDetails.cshtml",
+              "RelativeDocumentMoniker": "vehicle showroom\\Views\\Home\\VehicleDetails.cshtml",
+              "ToolTip": "C:\\Users\\HP\\Downloads\\vehicle showroom\\vehicle showroom\\Views\\Home\\VehicleDetails.cshtml",
+              "RelativeToolTip": "vehicle showroom\\Views\\Home\\VehicleDetails.cshtml",
+              "ViewState": "AgIAAHwAAAAAAAAAAAAYwJAAAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-11T20:01:18.354Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 23,
+              "Title": "_Layout.cshtml",
+              "DocumentMoniker": "C:\\Users\\HP\\Downloads\\vehicle showroom\\vehicle showroom\\Views\\Shared\\_Layout.cshtml",
+              "RelativeDocumentMoniker": "vehicle showroom\\Views\\Shared\\_Layout.cshtml",
+              "ToolTip": "C:\\Users\\HP\\Downloads\\vehicle showroom\\vehicle showroom\\Views\\Shared\\_Layout.cshtml",
+              "RelativeToolTip": "vehicle showroom\\Views\\Shared\\_Layout.cshtml",
+              "ViewState": "AgIAAD0AAAAAAAAAAAAYwEkAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-12T19:36:40.827Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 21,
+              "Title": "Contact.cshtml",
+              "DocumentMoniker": "C:\\Users\\HP\\Downloads\\vehicle showroom\\vehicle showroom\\Views\\Home\\Contact.cshtml",
+              "RelativeDocumentMoniker": "vehicle showroom\\Views\\Home\\Contact.cshtml",
+              "ToolTip": "C:\\Users\\HP\\Downloads\\vehicle showroom\\vehicle showroom\\Views\\Home\\Contact.cshtml",
+              "RelativeToolTip": "vehicle showroom\\Views\\Home\\Contact.cshtml",
+              "ViewState": "AgIAAI0AAAAAAAAAAAAYwJwAAAAOAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-14T18:00:13.89Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 25,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\HP\\Downloads\\vehicle showroom\\vehicle showroom\\Views\\Home\\Index.cshtml",
+              "RelativeDocumentMoniker": "vehicle showroom\\Views\\Home\\Index.cshtml",
+              "ToolTip": "C:\\Users\\HP\\Downloads\\vehicle showroom\\vehicle showroom\\Views\\Home\\Index.cshtml",
+              "RelativeToolTip": "vehicle showroom\\Views\\Home\\Index.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAM8BAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-11T20:41:47.298Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 26,
+              "Title": "Showroom.cshtml",
+              "DocumentMoniker": "C:\\Users\\HP\\Downloads\\vehicle showroom\\vehicle showroom\\Views\\Home\\Showroom.cshtml",
+              "RelativeDocumentMoniker": "vehicle showroom\\Views\\Home\\Showroom.cshtml",
+              "ToolTip": "C:\\Users\\HP\\Downloads\\vehicle showroom\\vehicle showroom\\Views\\Home\\Showroom.cshtml",
+              "RelativeToolTip": "vehicle showroom\\Views\\Home\\Showroom.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-11T18:42:52.621Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 24,
+              "Title": "NewArrivals.cshtml",
+              "DocumentMoniker": "C:\\Users\\HP\\Downloads\\vehicle showroom\\vehicle showroom\\Views\\Home\\NewArrivals.cshtml",
+              "RelativeDocumentMoniker": "vehicle showroom\\Views\\Home\\NewArrivals.cshtml",
+              "ToolTip": "C:\\Users\\HP\\Downloads\\vehicle showroom\\vehicle showroom\\Views\\Home\\NewArrivals.cshtml",
+              "RelativeToolTip": "vehicle showroom\\Views\\Home\\NewArrivals.cshtml",
+              "ViewState": "AgIAAGQAAAAAAAAAAAAYwHgAAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-14T17:28:35.357Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 28,
+              "Title": "TrackOrder.cshtml",
+              "DocumentMoniker": "C:\\Users\\HP\\Downloads\\vehicle showroom\\vehicle showroom\\Views\\Cart\\TrackOrder.cshtml",
+              "RelativeDocumentMoniker": "vehicle showroom\\Views\\Cart\\TrackOrder.cshtml",
+              "ToolTip": "C:\\Users\\HP\\Downloads\\vehicle showroom\\vehicle showroom\\Views\\Cart\\TrackOrder.cshtml",
+              "RelativeToolTip": "vehicle showroom\\Views\\Cart\\TrackOrder.cshtml",
+              "ViewState": "AgIAAGEAAAAAAAAAAAAYwHUAAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-12T20:40:40.729Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 30,
+              "Title": "PurchaseOrders.cshtml",
+              "DocumentMoniker": "C:\\Users\\HP\\Downloads\\vehicle showroom\\vehicle showroom\\Views\\Admin\\PurchaseOrders.cshtml",
+              "RelativeDocumentMoniker": "vehicle showroom\\Views\\Admin\\PurchaseOrders.cshtml",
+              "ToolTip": "C:\\Users\\HP\\Downloads\\vehicle showroom\\vehicle showroom\\Views\\Admin\\PurchaseOrders.cshtml",
+              "RelativeToolTip": "vehicle showroom\\Views\\Admin\\PurchaseOrders.cshtml",
+              "ViewState": "AgIAADMAAAAAAAAAAAAYwEcAAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-09T21:09:41.318Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 31,
+              "Title": "Billing.cshtml",
+              "DocumentMoniker": "C:\\Users\\HP\\Downloads\\vehicle showroom\\vehicle showroom\\Views\\Admin\\Billing.cshtml",
+              "RelativeDocumentMoniker": "vehicle showroom\\Views\\Admin\\Billing.cshtml",
+              "ToolTip": "C:\\Users\\HP\\Downloads\\vehicle showroom\\vehicle showroom\\Views\\Admin\\Billing.cshtml",
+              "RelativeToolTip": "vehicle showroom\\Views\\Admin\\Billing.cshtml",
+              "ViewState": "AgIAAEAAAAAAAAAAAAAYwFQAAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-09T21:10:48.459Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 32,
+              "Title": "SalesOrders.cshtml",
+              "DocumentMoniker": "C:\\Users\\HP\\Downloads\\vehicle showroom\\vehicle showroom\\Views\\Admin\\SalesOrders.cshtml",
+              "RelativeDocumentMoniker": "vehicle showroom\\Views\\Admin\\SalesOrders.cshtml",
+              "ToolTip": "C:\\Users\\HP\\Downloads\\vehicle showroom\\vehicle showroom\\Views\\Admin\\SalesOrders.cshtml",
+              "RelativeToolTip": "vehicle showroom\\Views\\Admin\\SalesOrders.cshtml",
+              "ViewState": "AgIAAE4AAAAAAAAAAAAYwGIAAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-09T21:10:25.877Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 33,
+              "Title": "Customers.cshtml",
+              "DocumentMoniker": "C:\\Users\\HP\\Downloads\\vehicle showroom\\vehicle showroom\\Views\\Admin\\Customers.cshtml",
+              "RelativeDocumentMoniker": "vehicle showroom\\Views\\Admin\\Customers.cshtml",
+              "ToolTip": "C:\\Users\\HP\\Downloads\\vehicle showroom\\vehicle showroom\\Views\\Admin\\Customers.cshtml",
+              "RelativeToolTip": "vehicle showroom\\Views\\Admin\\Customers.cshtml",
+              "ViewState": "AgIAADgAAAAAAAAAAAAYwEwAAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-09T21:10:13.681Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 34,
+              "Title": "Checkout.cshtml",
+              "DocumentMoniker": "C:\\Users\\HP\\Downloads\\vehicle showroom\\vehicle showroom\\Views\\Cart\\Checkout.cshtml",
+              "RelativeDocumentMoniker": "vehicle showroom\\Views\\Cart\\Checkout.cshtml",
+              "ToolTip": "C:\\Users\\HP\\Downloads\\vehicle showroom\\vehicle showroom\\Views\\Cart\\Checkout.cshtml",
+              "RelativeToolTip": "vehicle showroom\\Views\\Cart\\Checkout.cshtml",
+              "ViewState": "AgIAAGYAAAAAAAAAAAAYwHoAAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-11T19:29:57.211Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 36,
+              "Title": "UsersRoles.cshtml",
+              "DocumentMoniker": "C:\\Users\\HP\\Downloads\\vehicle showroom\\vehicle showroom\\Views\\Admin\\UsersRoles.cshtml",
+              "RelativeDocumentMoniker": "vehicle showroom\\Views\\Admin\\UsersRoles.cshtml",
+              "ToolTip": "C:\\Users\\HP\\Downloads\\vehicle showroom\\vehicle showroom\\Views\\Admin\\UsersRoles.cshtml",
+              "RelativeToolTip": "vehicle showroom\\Views\\Admin\\UsersRoles.cshtml",
+              "ViewState": "AgIAACsAAAAAAAAAAAAYwD8AAAAGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-09T21:11:23.424Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 35,
+              "Title": "index.html",
+              "DocumentMoniker": "C:\\Users\\HP\\Downloads\\vehicle showroom\\vehicle showroom\\wwwroot\\Client\\index.html",
+              "RelativeDocumentMoniker": "vehicle showroom\\wwwroot\\Client\\index.html",
+              "ToolTip": "C:\\Users\\HP\\Downloads\\vehicle showroom\\vehicle showroom\\wwwroot\\Client\\index.html",
+              "RelativeToolTip": "vehicle showroom\\wwwroot\\Client\\index.html",
+              "ViewState": "AgIAADAAAAAAAAAAAAAAADAAAAAFAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001512|",
+              "WhenOpened": "2026-06-11T20:50:34.635Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 48,
+              "Title": "20260611191859_AddOrdersTable.cs",
+              "DocumentMoniker": "C:\\Users\\HP\\Downloads\\vehicle showroom\\vehicle showroom\\Migrations\\20260611191859_AddOrdersTable.cs",
+              "RelativeDocumentMoniker": "vehicle showroom\\Migrations\\20260611191859_AddOrdersTable.cs",
+              "ToolTip": "C:\\Users\\HP\\Downloads\\vehicle showroom\\vehicle showroom\\Migrations\\20260611191859_AddOrdersTable.cs",
+              "RelativeToolTip": "vehicle showroom\\Migrations\\20260611191859_AddOrdersTable.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-11T19:18:59.432Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 37,
+              "Title": "Order.cs",
+              "DocumentMoniker": "C:\\Users\\HP\\Downloads\\vehicle showroom\\vehicle showroom\\Models\\Order.cs",
+              "RelativeDocumentMoniker": "vehicle showroom\\Models\\Order.cs",
+              "ToolTip": "C:\\Users\\HP\\Downloads\\vehicle showroom\\vehicle showroom\\Models\\Order.cs",
+              "RelativeToolTip": "vehicle showroom\\Models\\Order.cs",
+              "ViewState": "AgIAABwAAAAAAAAAAAAUwBwAAAArAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-11T19:13:23.27Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 49,
+              "Title": "20260611185938_AddCartItemsTable.cs",
+              "DocumentMoniker": "C:\\Users\\HP\\Downloads\\vehicle showroom\\vehicle showroom\\Migrations\\20260611185938_AddCartItemsTable.cs",
+              "RelativeDocumentMoniker": "vehicle showroom\\Migrations\\20260611185938_AddCartItemsTable.cs",
+              "ToolTip": "C:\\Users\\HP\\Downloads\\vehicle showroom\\vehicle showroom\\Migrations\\20260611185938_AddCartItemsTable.cs",
+              "RelativeToolTip": "vehicle showroom\\Migrations\\20260611185938_AddCartItemsTable.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-11T18:59:40.641Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 38,
+              "Title": "CartItem.cs",
+              "DocumentMoniker": "C:\\Users\\HP\\Downloads\\vehicle showroom\\vehicle showroom\\Models\\CartItem.cs",
+              "RelativeDocumentMoniker": "vehicle showroom\\Models\\CartItem.cs",
+              "ToolTip": "C:\\Users\\HP\\Downloads\\vehicle showroom\\vehicle showroom\\Models\\CartItem.cs",
+              "RelativeToolTip": "vehicle showroom\\Models\\CartItem.cs",
+              "ViewState": "AgIAAAsAAAAAAAAAAADwvwsAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-11T18:55:03.54Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 39,
+              "Title": "vehicles.html",
+              "DocumentMoniker": "C:\\Users\\HP\\Downloads\\vehicle showroom\\vehicle showroom\\wwwroot\\admin\\vehicles.html",
+              "RelativeDocumentMoniker": "vehicle showroom\\wwwroot\\admin\\vehicles.html",
+              "ToolTip": "C:\\Users\\HP\\Downloads\\vehicle showroom\\vehicle showroom\\wwwroot\\admin\\vehicles.html",
+              "RelativeToolTip": "vehicle showroom\\wwwroot\\admin\\vehicles.html",
+              "ViewState": "AgIAAPIAAAAAAAAAAAAwwAgBAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001512|",
+              "WhenOpened": "2026-06-11T18:38:55.398Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 40,
+              "Title": "AddVehicle.cshtml",
+              "DocumentMoniker": "C:\\Users\\HP\\Downloads\\vehicle showroom\\vehicle showroom\\Views\\Admin\\AddVehicle.cshtml",
+              "RelativeDocumentMoniker": "vehicle showroom\\Views\\Admin\\AddVehicle.cshtml",
+              "ToolTip": "C:\\Users\\HP\\Downloads\\vehicle showroom\\vehicle showroom\\Views\\Admin\\AddVehicle.cshtml",
+              "RelativeToolTip": "vehicle showroom\\Views\\Admin\\AddVehicle.cshtml",
+              "ViewState": "AgIAAG8AAAAAAAAAAAAwwH0AAABAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-10T20:47:44.869Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 46,
+              "Title": "20260610210255_UpdateVehicleFields.cs",
+              "DocumentMoniker": "C:\\Users\\HP\\Downloads\\vehicle showroom\\vehicle showroom\\Migrations\\20260610210255_UpdateVehicleFields.cs",
+              "RelativeDocumentMoniker": "vehicle showroom\\Migrations\\20260610210255_UpdateVehicleFields.cs",
+              "ToolTip": "C:\\Users\\HP\\Downloads\\vehicle showroom\\vehicle showroom\\Migrations\\20260610210255_UpdateVehicleFields.cs",
+              "RelativeToolTip": "vehicle showroom\\Migrations\\20260610210255_UpdateVehicleFields.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-10T21:02:59.503Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 41,
+              "Title": "Vehicle.cs",
+              "DocumentMoniker": "C:\\Users\\HP\\Downloads\\vehicle showroom\\vehicle showroom\\Models\\Vehicle.cs",
+              "RelativeDocumentMoniker": "vehicle showroom\\Models\\Vehicle.cs",
+              "ToolTip": "C:\\Users\\HP\\Downloads\\vehicle showroom\\vehicle showroom\\Models\\Vehicle.cs",
+              "RelativeToolTip": "vehicle showroom\\Models\\Vehicle.cs",
+              "ViewState": "AgIAABEAAAAAAAAAAAA5wC8AAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-10T20:07:48.692Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 47,
+              "Title": "20260610202109_AddVehiclesTable.cs",
+              "DocumentMoniker": "C:\\Users\\HP\\Downloads\\vehicle showroom\\vehicle showroom\\Migrations\\20260610202109_AddVehiclesTable.cs",
+              "RelativeDocumentMoniker": "vehicle showroom\\Migrations\\20260610202109_AddVehiclesTable.cs",
+              "ToolTip": "C:\\Users\\HP\\Downloads\\vehicle showroom\\vehicle showroom\\Migrations\\20260610202109_AddVehiclesTable.cs",
+              "RelativeToolTip": "vehicle showroom\\Migrations\\20260610202109_AddVehiclesTable.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-10T20:21:10.372Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 42,
+              "Title": "Login.cshtml.cs",
+              "DocumentMoniker": "C:\\Users\\HP\\Downloads\\vehicle showroom\\vehicle showroom\\Areas\\Identity\\Pages\\Account\\Login.cshtml.cs",
+              "RelativeDocumentMoniker": "vehicle showroom\\Areas\\Identity\\Pages\\Account\\Login.cshtml.cs",
+              "ToolTip": "C:\\Users\\HP\\Downloads\\vehicle showroom\\vehicle showroom\\Areas\\Identity\\Pages\\Account\\Login.cshtml.cs",
+              "RelativeToolTip": "vehicle showroom\\Areas\\Identity\\Pages\\Account\\Login.cshtml.cs",
+              "ViewState": "AgIAAAQAAAAAAAAAAAAuwIYAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-06-09T20:58:49.022Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 43,
+              "Title": "_LoginPartial.cshtml",
+              "DocumentMoniker": "C:\\Users\\HP\\Downloads\\vehicle showroom\\vehicle showroom\\Views\\Shared\\_LoginPartial.cshtml",
+              "RelativeDocumentMoniker": "vehicle showroom\\Views\\Shared\\_LoginPartial.cshtml",
+              "ToolTip": "C:\\Users\\HP\\Downloads\\vehicle showroom\\vehicle showroom\\Views\\Shared\\_LoginPartial.cshtml",
+              "RelativeToolTip": "vehicle showroom\\Views\\Shared\\_LoginPartial.cshtml",
+              "ViewState": "AgIAABAAAAAAAAAAAAAowCwAAAABAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-06-09T20:56:20.063Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 44,
+              "Title": "index.html",
+              "DocumentMoniker": "C:\\Users\\HP\\Downloads\\vehicle showroom\\vehicle showroom\\wwwroot\\admin\\index.html",
+              "RelativeDocumentMoniker": "vehicle showroom\\wwwroot\\admin\\index.html",
+              "ToolTip": "C:\\Users\\HP\\Downloads\\vehicle showroom\\vehicle showroom\\wwwroot\\admin\\index.html",
+              "RelativeToolTip": "vehicle showroom\\wwwroot\\admin\\index.html",
+              "ViewState": "AgIAADwAAAAAAAAAAAAAAEsAAAAHAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001512|",
+              "WhenOpened": "2026-06-09T19:55:17.234Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 45,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "C:\\Users\\HP\\Downloads\\vehicle showroom\\vehicle showroom\\appsettings.json",
+              "RelativeDocumentMoniker": "vehicle showroom\\appsettings.json",
+              "ToolTip": "C:\\Users\\HP\\Downloads\\vehicle showroom\\vehicle showroom\\appsettings.json",
+              "RelativeToolTip": "vehicle showroom\\appsettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAAC6AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-06-09T06:30:42.559Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

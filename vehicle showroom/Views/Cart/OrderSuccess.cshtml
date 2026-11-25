@@ -1,0 +1,40 @@
+﻿@model List<vehicle_showroom.Models.Order>
+@{
+    ViewData["Title"] = "Order Placed";
+}
+
+<div class="container py-5">
+    <div class="ma-panel p-4 p-md-5 mx-auto text-center" style="max-width:720px" data-aos="zoom-in">
+        <div class="ma-empty-icon" style="width:88px;height:88px;font-size:34px;color:var(--ma-success);background:rgba(34,197,94,.1);border-color:rgba(34,197,94,.3)">
+            <i class="fas fa-check"></i>
+        </div>
+        <span class="ma-kicker">Reservation confirmed</span>
+        <h1 class="h2 text-white mt-2 mb-3">Thank you for your order</h1>
+        <p class="text-muted mb-4">
+            Your vehicle@(Model.Count == 1 ? " is" : "s are") reserved. A Motion Auto advisor will call you shortly
+            to confirm the details and arrange payment, registration and delivery.
+        </p>
+
+        @if (Model.Any())
+        {
+            <div class="text-start mb-4">
+                @foreach (var order in Model)
+                {
+                    <div class="d-flex align-items-center gap-3 py-3 border-bottom ma-divider">
+                        <img src="@order.Vehicle.DisplayImage" width="80" class="rounded-3" style="aspect-ratio:16/10;object-fit:cover" alt="" />
+                        <div class="flex-grow-1">
+                            <div class="text-white fw-semibold">@order.Vehicle.VehicleName</div>
+                            <small class="text-muted">@order.OrderNumber · Qty @order.Quantity</small>
+                        </div>
+                        <a asp-action="TrackOrder" asp-route-id="@order.Id" class="ma-chip">Track</a>
+                    </div>
+                }
+            </div>
+        }
+
+        <div class="d-flex flex-wrap justify-content-center gap-3">
+            <a asp-action="MyOrders" class="btn btn-red-solid px-4">View My Orders</a>
+            <a asp-controller="Home" asp-action="Showroom" class="btn btn-gold-outline px-4">Continue Browsing</a>
+        </div>
+    </div>
+</div>

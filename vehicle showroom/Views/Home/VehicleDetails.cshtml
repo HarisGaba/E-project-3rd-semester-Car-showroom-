@@ -1,0 +1,88 @@
+﻿@model vehicle_showroom.Models.Vehicle
+@{
+    ViewData["Title"] = Model.VehicleName;
+    var related = ViewBag.Related as List<vehicle_showroom.Models.Vehicle> ?? new();
+    var specs = new[]
+    {
+        ("Brand", Model.Brand), ("Model", Model.Model), ("Year", Model.Year.ToString()),
+        ("Body", Model.Category), ("Fuel", Model.FuelType), ("Transmission", Model.Transmission),
+        ("Color", Model.Color)
+    };
+}
+
+<div class="container pt-5 pb-4">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb breadcrumb-custom mb-4">
+            <li class="breadcrumb-item"><a asp-action="Index">Home</a></li>
+            <li class="breadcrumb-item"><a asp-action="Showroom">Showroom</a></li>
+            <li aria-current="page" class="breadcrumb-item active text-white">@Model.VehicleName</li>
+        </ol>
+    </nav>
+
+    <div class="row g-5 align-items-start">
+        <div class="col-lg-7">
+            <div class="ma-panel p-2 overflow-hidden">
+                <img src="@Model.DisplayImage" class="w-100 rounded-4" style="aspect-ratio:16/10;object-fit:cover" alt="@Model.VehicleName" />
+            </div>
+        </div>
+
+        <div class="col-lg-5">
+            <div class="ma-panel p-4 p-md-5">
+                <div class="d-flex flex-wrap gap-2 mb-3">
+                    @if (Model.IsFeatured)
+                    {
+                        <span class="ma-pill ma-pill-warning">Featured</span>
+                    }
+                    @if (Model.InStock)
+                    {
+                        <span class="ma-pill ma-pill-success">In stock · @Model.StockQuantity available</span>
+                    }
+                    else
+                    {
+                        <span class="ma-pill ma-pill-danger">Sold out</span>
+                    }
+                </div>
+
+                <span class="ma-kicker">@Model.Brand</span>
+                <h1 class="h2 text-white mt-1 mb-3">@Model.VehicleName</h1>
+                <div class="display-font text-gold fs-3 mb-4">PKR @Model.Price.ToString("N0")</div>
+
+                <div class="row g-2 mb-4">
+                    @foreach (var (label, value) in specs)
+                    {
+                        <div class="col-6">
+                            <div class="ma-tile"><small>@label</small><strong>@value</strong></div>
+                        </div>
+                    }
+                </div>
+
+                <div class="d-grid d-sm-flex gap-3">
+                    <partial name="_AddToCartButton" model="Model" view-data='new ViewDataDictionary(ViewData) { ["Css"] = "btn btn-red-solid px-4 w-100" }' />
+                    <a asp-action="Services" class="btn btn-gold-outline px-4 text-nowrap">Book a Test Drive</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row mt-5">
+        <div class="col-lg-8">
+            <span class="ma-kicker">Overview</span>
+            <h2 class="h4 text-white mt-2 mb-3">About this vehicle</h2>
+            <p class="text-muted" style="white-space:pre-line;line-height:1.8">@Model.Description</p>
+        </div>
+    </div>
+
+    @if (related.Any())
+    {
+        <div class="mt-5 pt-4 border-top ma-divider">
+            <span class="ma-kicker">You may also like</span>
+            <h2 class="h4 text-white mt-2 mb-4">Similar vehicles</h2>
+            <div class="row g-4">
+                @foreach (var vehicle in related)
+                {
+                    <div class="col-md-6 col-lg-4"><partial name="_VehicleCard" model="vehicle" /></div>
+                }
+            </div>
+        </div>
+    }
+</div>

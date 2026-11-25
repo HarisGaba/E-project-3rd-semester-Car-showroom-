@@ -1,0 +1,77 @@
+﻿@model List<vehicle_showroom.Models.Order>
+@{
+    ViewData["Title"] = "Vehicle Registration";
+    var q = ViewBag.Q as string;
+
+    static (string Label, string Style) RegStatus(vehicle_showroom.Models.Order o) => o.OrderStatus switch
+    {
+        "Delivered" => ("Registered & delivered", "success"),
+        "Processing" => ("Registration in progress", "info"),
+        "Confirmed" => ("Ready to register", "info"),
+        _ => ("Awaiting confirmation", "warning")
+    };
+}
+
+<div class="ma-head">
+    <div>
+        <span class="ma-eyebrow">Registration</span>
+        <h1>Vehicle registration</h1>
+        <p>Move sold vehicles through registration. Paid orders are ready to process.</p>
+    </div>
+</div>
+
+<form method="get" class="ma-toolbar" data-no-loading>
+    <div class="ma-search">
+        <i class="ti ti-search"></i>
+        <input name="q" value="@q" class="form-control" placeholder="Customer, phone, vehicle or number" />
+    </div>
+    @if (!string.IsNullOrEmpty(q)) { <a asp-action="VehicleRegistration" class="btn btn-light">Clear</a> }
+</form>
+
+<div class="card table-card">
+    @if (Model.Any())
+    {
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+                <thead><tr><th>Reg. no</th><th>Owner</th><th>Vehicle</th><th>Payment</th><th>Registration</th><th style="min-width:210px">Advance</th></tr></thead>
+                <tbody>
+                    @foreach (var order in Model)
+                    {
+                        var (label, style) = RegStatus(order);
+                        <tr>
+                            <td><span class="ma-mono">REG-@order.Id.ToString("0000")</span><br /><small class="text-muted">@order.OrderNumber</small></td>
+                            <td><span class="fw-semibold">@order.CustomerName</span><br /><small class="text-muted">@order.PhoneNumber</small><br /><small class="text-muted">@order.Address</small></td>
+                            <td>@order.Vehicle.VehicleName<br /><small class="text-muted">@order.Vehicle.Brand · @order.Vehicle.Color · Qty @order.Quantity</small></td>
+                            <td><span class="ma-pill ma-pill-@StatusStyle.For(order.PaymentStatus)">@order.PaymentStatus</span></td>
+                            <td><span class="ma-pill ma-pill-@style">@label</span></td>
+                            <td>
+                                @if (order.OrderStatus != OrderStatuses.Delivered)
+                                {
+                                    <form asp-action="UpdateOrderStatus" method="post" class="d-flex gap-2">
+                                        <input type="hidden" name="id" value="@order.Id" />
+                                        <input type="hidden" name="returnPage" value="VehicleRegistration" />
+                                        <select name="orderStatus" class="form-select form-select-sm" aria-label="Order status">
+                                            @foreach (var s in new[] { OrderStatuses.Pending, OrderStatuses.Confirmed, OrderStatuses.Processing, OrderStatuses.Delivered })
+                                            {
+                                                <option value="@s" selected="@(order.OrderStatus == s)">@s</option>
+                                            }
+                                        </select>
+                                        <button type="submit" class="btn btn-sm btn-primary">Save</button>
+                                    </form>
+                                }
+                                else
+                                {
+                                    <span class="text-muted small"><i class="ti ti-circle-check text-success"></i> Complete</span>
+                                }
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+    else
+    {
+        <div class="ma-empty"><div class="ma-empty-icon"><i class="ti ti-id"></i></div><h5>Nothing to register</h5><p>Sold vehicles appear here after customer checkout.</p></div>
+    }
+</div>

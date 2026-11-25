@@ -1,0 +1,162 @@
+﻿@{
+    var currentAction = ViewContext.RouteData.Values["action"]?.ToString();
+    var isAdmin = User.IsInRole("Admin");
+    var isEmployee = User.IsInRole("Employee") && !isAdmin;
+
+    string Active(params string[] actions) => actions.Contains(currentAction) ? "active" : "";
+
+    // (action, icon, label, adminOnly, extra active actions)
+    var groups = new[]
+    {
+        ("Overview", new[]
+        {
+            ("Dashboard", "ti-layout-dashboard", "Dashboard", false, Array.Empty<string>()),
+            ("Reports", "ti-chart-bar", "Reports", true, Array.Empty<string>())
+        }),
+        ("Inventory", new[]
+        {
+            ("Vehicles", "ti-car", "Vehicles", true, new[] { "AddVehicle", "EditVehicle" }),
+            ("PurchaseOrders", "ti-file-plus", "Purchase Orders", true, Array.Empty<string>())
+        }),
+        ("Sales & Service", new[]
+        {
+            ("SalesOrders", "ti-receipt", "Sales Orders", false, Array.Empty<string>()),
+            ("Billing", "ti-file-invoice", "Billing & Invoices", true, new[] { "Invoice" }),
+            ("ServiceOrders", "ti-tool", "Service Orders", false, Array.Empty<string>()),
+            ("VehicleRegistration", "ti-id", "Registration", false, Array.Empty<string>())
+        }),
+        ("People", new[]
+        {
+            ("Customers", "ti-users", "Customers", true, Array.Empty<string>()),
+            ("Employees", "ti-user-star", "Employees", true, Array.Empty<string>()),
+            ("UsersRoles", "ti-shield-lock", "Users & Roles", true, Array.Empty<string>())
+        })
+    };
+}
+
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>@ViewData["Title"] | Motion Auto Panel</title>
+
+    <link rel="shortcut icon" type="image/png" href="~/admin/assets/images/logos/favicon.png" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="~/admin/assets/css/styles.min.css" />
+    <link rel="stylesheet" href="~/admin/assets/css/icons/tabler-icons/tabler-icons.css" />
+    <link rel="stylesheet" href="~/admin/assets/css/showroom-admin.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/admin-premium.css" asp-append-version="true" />
+</head>
+
+<body class="ma-admin">
+    <div class="page-wrapper" id="main-wrapper" data-layout="vertical" data-navbarbg="skin6" data-sidebartype="full" data-sidebar-position="fixed" data-header-position="fixed">
+        <aside class="left-sidebar" id="adminSidebar">
+            <div class="h-100 d-flex flex-column">
+                <div class="brand-logo d-flex align-items-center justify-content-between px-4 py-4">
+                    <a asp-controller="Admin" asp-action="Dashboard" class="d-flex align-items-center gap-3 text-decoration-none">
+                        <span class="brand-badge"><i class="ti ti-steering-wheel"></i></span>
+                        <span>
+                            <span class="logo-text d-block">Motion Auto</span>
+                            <span class="logo-sub d-block">@(isEmployee ? "Employee Panel" : "Showroom Admin")</span>
+                        </span>
+                    </a>
+                    <button type="button" class="btn-close btn-close-white d-xl-none" aria-label="Close menu" data-sidebar-toggle></button>
+                </div>
+
+                <nav class="sidebar-nav flex-grow-1 overflow-auto" aria-label="Admin">
+                    <ul id="sidebarnav">
+                        @foreach (var (group, items) in groups)
+                        {
+                            var visible = items.Where(i => isAdmin || !i.Item4).ToList();
+                            if (!visible.Any()) { continue; }
+
+                            <li class="nav-small-cap"><span class="hide-menu">@group</span></li>
+
+                            foreach (var (action, icon, label, _, extra) in visible)
+                            {
+                                <li class="sidebar-item">
+                                    <a class="sidebar-link @Active(extra.Append(action).ToArray())" asp-controller="Admin" asp-action="@action">
+                                        <i class="ti @icon"></i>
+                                        <span class="hide-menu">@label</span>
+                                    </a>
+                                </li>
+                            }
+                        }
+
+                        <li><span class="sidebar-divider lg"></span></li>
+
+                        <li class="sidebar-item">
+                            <a class="sidebar-link" asp-controller="Home" asp-action="Index" target="_blank" rel="noopener">
+                                <i class="ti ti-world"></i>
+                                <span class="hide-menu">View Website</span>
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+        </aside>
+        <div class="ma-sidebar-backdrop" data-sidebar-toggle></div>
+
+        <div class="body-wrapper">
+            <header class="app-header">
+                <nav class="navbar navbar-expand navbar-light px-3 px-md-4">
+                    <button type="button" class="btn ma-icon-btn d-xl-none me-2" aria-label="Open menu" data-sidebar-toggle>
+                        <i class="ti ti-menu-2 fs-5"></i>
+                    </button>
+
+                    <span class="ma-page-title d-none d-md-inline">@ViewData["Title"]</span>
+
+                    <ul class="navbar-nav flex-row ms-auto align-items-center gap-2">
+                        @if (isEmployee)
+                        {
+                            <li class="d-none d-md-block"><span class="ma-role-badge">Limited access</span></li>
+                        }
+                        <li class="nav-item dropdown">
+                            <a class="nav-link d-flex align-items-center gap-2" href="#" id="userMenu" data-bs-toggle="dropdown" aria-expanded="false">
+                                <span class="ma-avatar">@((User.Identity?.Name ?? "?").Substring(0, 1).ToUpper())</span>
+                                <span class="d-none d-sm-block text-start lh-sm">
+                                    <span class="d-block fw-semibold text-dark small">@User.Identity?.Name</span>
+                                    <span class="d-block text-muted" style="font-size:11px">@(isEmployee ? "Employee" : "Administrator")</span>
+                                </span>
+                                <i class="ti ti-chevron-down text-muted"></i>
+                            </a>
+                            <div class="dropdown-menu dropdown-menu-end shadow border-0 p-2" aria-labelledby="userMenu">
+                                <a class="dropdown-item rounded-2" asp-area="Identity" asp-page="/Account/Manage/Index"><i class="ti ti-user me-2"></i>My account</a>
+                                <a class="dropdown-item rounded-2" asp-controller="Home" asp-action="Index"><i class="ti ti-world me-2"></i>Website</a>
+                                <div class="dropdown-divider"></div>
+                                <form asp-area="Identity" asp-page="/Account/Logout" asp-route-returnUrl="/" method="post" class="m-0" data-no-loading>
+                                    <button type="submit" class="dropdown-item rounded-2 text-danger"><i class="ti ti-logout me-2"></i>Sign out</button>
+                                </form>
+                            </div>
+                        </li>
+                    </ul>
+                </nav>
+            </header>
+
+            <partial name="_Toasts" />
+
+            <main class="container-fluid ma-admin-main">
+                @RenderBody()
+            </main>
+
+            <footer class="py-4 text-center">
+                <p class="footer-clean mb-0">Motion Auto · Inventory, sales, service and registration</p>
+            </footer>
+        </div>
+    </div>
+
+    <script src="~/admin/assets/libs/jquery/dist/jquery.min.js"></script>
+    <script src="~/admin/assets/libs/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/admin/assets/libs/simplebar/dist/simplebar.js"></script>
+    <script>
+        document.addEventListener('click', function (e) {
+            if (e.target.closest('[data-sidebar-toggle]')) {
+                document.body.classList.toggle('ma-sidebar-open');
+            }
+        });
+    </script>
+
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

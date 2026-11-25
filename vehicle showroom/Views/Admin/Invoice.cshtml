@@ -1,0 +1,79 @@
+@model vehicle_showroom.Models.Order
+@{
+    ViewData["Title"] = $"Invoice INV-{Model.Id:0000}";
+    var unit = Model.Quantity == 0 ? 0 : Model.TotalAmount / Model.Quantity;
+}
+
+<div class="ma-head ma-no-print">
+    <div>
+        <a asp-action="Billing" class="text-muted text-decoration-none small"><i class="ti ti-arrow-left"></i> Billing</a>
+        <h1>Invoice INV-@Model.Id.ToString("0000")</h1>
+    </div>
+    <button type="button" class="btn btn-primary" onclick="window.print()" data-no-loading><i class="ti ti-printer me-1"></i> Print</button>
+</div>
+
+<div class="card ma-invoice">
+    <div class="card-body p-4 p-md-5">
+        <div class="d-flex flex-wrap justify-content-between gap-4 mb-5">
+            <div>
+                <div class="inv-brand">MOTION<span style="color:var(--ma-red)">AUTO</span></div>
+                <div class="text-muted small">789 Grand Prix Ave · +1 800 647 2886 · sales@motionauto.com</div>
+            </div>
+            <div class="text-md-end">
+                <div class="ma-eyebrow">Invoice</div>
+                <div class="fw-bold fs-5">INV-@Model.Id.ToString("0000")</div>
+                <div class="text-muted small">Order @Model.OrderNumber · @Model.OrderDate.ToString("dd MMM yyyy")</div>
+                <div class="mt-2"><span class="ma-pill ma-pill-@StatusStyle.For(Model.PaymentStatus)">@Model.PaymentStatus</span></div>
+            </div>
+        </div>
+
+        <div class="mb-4">
+            <div class="ma-eyebrow mb-1">Billed to</div>
+            <div class="fw-semibold">@Model.CustomerName</div>
+            <div class="text-muted">@Model.PhoneNumber</div>
+            <div class="text-muted" style="white-space:pre-line">@Model.Address</div>
+        </div>
+
+        <table class="table align-middle">
+            <thead><tr><th>Description</th><th class="text-center">Qty</th><th class="text-end">Unit price</th><th class="text-end">Amount</th></tr></thead>
+            <tbody>
+                <tr>
+                    <td>
+                        <div class="fw-semibold">@Model.Vehicle.VehicleName</div>
+                        <small class="text-muted">@Model.Vehicle.Brand @Model.Vehicle.Model · @Model.Vehicle.Year · @Model.Vehicle.Color</small>
+                    </td>
+                    <td class="text-center">@Model.Quantity</td>
+                    <td class="text-end">PKR @unit.ToString("N0")</td>
+                    <td class="text-end">PKR @Model.TotalAmount.ToString("N0")</td>
+                </tr>
+            </tbody>
+            <tfoot>
+                <tr><td colspan="3" class="text-end fw-bold border-0 pt-4">Total due</td><td class="text-end fw-bold fs-5 border-0 pt-4">PKR @Model.TotalAmount.ToString("N0")</td></tr>
+            </tfoot>
+        </table>
+
+        @if (Model.OrderStatus == OrderStatuses.Cancelled)
+        {
+            <div class="alert alert-danger mt-4 mb-0">This order was cancelled. No payment is due.</div>
+        }
+
+        <p class="text-muted small mt-5 mb-0">Registration, insurance and delivery charges, where applicable, are billed separately.</p>
+    </div>
+</div>
+
+<div class="card ma-invoice ma-no-print">
+    <div class="card-body">
+        <form asp-action="UpdateOrderStatus" method="post" class="d-flex flex-wrap gap-2 align-items-center">
+            <input type="hidden" name="id" value="@Model.Id" />
+            <input type="hidden" name="returnPage" value="Invoice" />
+            <span class="fw-semibold me-2">Update</span>
+            <select name="paymentStatus" class="form-select form-select-sm w-auto" aria-label="Payment status">
+                @foreach (var p in PaymentStatuses.All) { <option value="@p" selected="@(Model.PaymentStatus == p)">@p</option> }
+            </select>
+            <select name="orderStatus" class="form-select form-select-sm w-auto" aria-label="Order status">
+                @foreach (var s in OrderStatuses.All) { <option value="@s" selected="@(Model.OrderStatus == s)">@s</option> }
+            </select>
+            <button type="submit" class="btn btn-sm btn-primary">Save</button>
+        </form>
+    </div>
+</div>

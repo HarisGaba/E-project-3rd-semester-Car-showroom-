@@ -1,0 +1,97 @@
+﻿@model List<vehicle_showroom.Models.CartItem>
+@{
+    ViewData["Title"] = "My Cart";
+    var total = Model.Sum(i => i.Vehicle.Price * i.Quantity);
+    var hasStockIssue = Model.Any(i => !i.Vehicle.InStock || i.Quantity > i.Vehicle.StockQuantity);
+}
+
+<div class="container py-5">
+    <span class="ma-kicker">Your garage</span>
+    <h1 class="h2 text-white mt-2 mb-4">Cart</h1>
+
+    @if (Model.Any())
+    {
+        <div class="row g-4">
+            <div class="col-lg-8">
+                <div class="ma-panel px-4">
+                    @foreach (var item in Model)
+                    {
+                        var lineTotal = item.Vehicle.Price * item.Quantity;
+                        var atMax = item.Quantity >= item.Vehicle.StockQuantity;
+                        <div class="ma-line-item">
+                            <a asp-controller="Home" asp-action="VehicleDetails" asp-route-id="@item.VehicleId">
+                                <img src="@item.Vehicle.DisplayImage" alt="@item.Vehicle.VehicleName" />
+                            </a>
+
+                            <div class="min-w-0">
+                                <div class="ma-card-meta">@item.Vehicle.Brand · @item.Vehicle.Year</div>
+                                <h5 class="text-white mb-1">@item.Vehicle.VehicleName</h5>
+                                <div class="text-muted small mb-2">@item.Vehicle.FuelType · @item.Vehicle.Transmission · PKR @item.Vehicle.Price.ToString("N0") each</div>
+                                @if (!item.Vehicle.InStock)
+                                {
+                                    <span class="ma-pill ma-pill-danger">No longer available — please remove</span>
+                                }
+                                else if (item.Quantity > item.Vehicle.StockQuantity)
+                                {
+                                    <span class="ma-pill ma-pill-warning">Only @item.Vehicle.StockQuantity in stock</span>
+                                }
+                            </div>
+
+                            <div class="d-flex flex-column align-items-sm-end gap-2">
+                                <strong class="text-white">PKR @lineTotal.ToString("N0")</strong>
+                                <div class="d-flex align-items-center gap-2">
+                                    <div class="ma-qty" aria-label="Quantity">
+                                        <form asp-action="DecreaseQuantity" method="post" data-no-loading>
+                                            <input type="hidden" name="id" value="@item.Id" />
+                                            <button type="submit" class="btn-ma-icon" aria-label="Decrease quantity"><i class="fas fa-minus"></i></button>
+                                        </form>
+                                        <span>@item.Quantity</span>
+                                        <form asp-action="IncreaseQuantity" method="post" data-no-loading>
+                                            <input type="hidden" name="id" value="@item.Id" />
+                                            <button type="submit" class="btn-ma-icon" aria-label="Increase quantity" disabled="@atMax"><i class="fas fa-plus"></i></button>
+                                        </form>
+                                    </div>
+                                    <form asp-action="Remove" method="post" data-no-loading>
+                                        <input type="hidden" name="id" value="@item.Id" />
+                                        <button type="submit" class="btn-ma-icon" title="Remove" aria-label="Remove @item.Vehicle.VehicleName"><i class="fas fa-trash-can"></i></button>
+                                    </form>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+
+            <div class="col-lg-4">
+                <div class="ma-panel p-4" style="position:sticky;top:110px">
+                    <span class="ma-kicker">Summary</span>
+                    <div class="mt-3">
+                        <div class="ma-summary-row"><span>Vehicles</span><span>@Model.Sum(i => i.Quantity)</span></div>
+                        <div class="ma-summary-row"><span>Subtotal</span><span>PKR @total.ToString("N0")</span></div>
+                        <div class="ma-summary-row"><span>Registration &amp; delivery</span><span>Quoted on confirmation</span></div>
+                        <div class="ma-summary-total"><span class="text-muted">Total</span><strong>PKR @total.ToString("N0")</strong></div>
+                    </div>
+
+                    @if (hasStockIssue)
+                    {
+                        <p class="text-warning small mt-3 mb-0"><i class="fas fa-triangle-exclamation me-1"></i> Resolve the highlighted items before checking out.</p>
+                    }
+
+                    <a asp-action="Checkout" class="btn btn-red-solid w-100 mt-4 @(hasStockIssue ? "disabled" : "")" aria-disabled="@hasStockIssue.ToString().ToLower()">
+                        <i class="fas fa-lock me-2"></i> Proceed to Checkout
+                    </a>
+                    <a asp-controller="Home" asp-action="Showroom" class="btn btn-gold-outline w-100 mt-2">Continue Shopping</a>
+                </div>
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="ma-empty">
+            <div class="ma-empty-icon"><i class="fas fa-shopping-bag"></i></div>
+            <h4>Your cart is empty</h4>
+            <p>Browse the showroom and add a vehicle to reserve it.</p>
+            <a asp-controller="Home" asp-action="Showroom" class="btn btn-red-solid">Explore the Showroom</a>
+        </div>
+    }
+</div>

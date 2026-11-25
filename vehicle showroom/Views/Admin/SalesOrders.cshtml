@@ -1,0 +1,93 @@
+﻿@model List<vehicle_showroom.Models.Order>
+@{
+    ViewData["Title"] = "Sales Orders";
+    var isAdmin = User.IsInRole("Admin");
+    var q = ViewBag.Q as string;
+    var status = ViewBag.Status as string;
+    var payment = ViewBag.Payment as string;
+}
+
+<div class="ma-head">
+    <div>
+        <span class="ma-eyebrow">Sales</span>
+        <h1>Sales orders</h1>
+        <p>Cancelling an order returns its units to stock automatically.</p>
+    </div>
+</div>
+
+<form method="get" class="ma-toolbar" data-no-loading>
+    <div class="ma-search">
+        <i class="ti ti-search"></i>
+        <input name="q" value="@q" class="form-control" placeholder="Customer, phone, vehicle or SO-number" />
+    </div>
+    <select name="status" class="form-select" style="max-width:180px" onchange="this.form.submit()">
+        <option value="">All statuses</option>
+        @foreach (var s in OrderStatuses.All) { <option value="@s" selected="@(status == s)">@s</option> }
+    </select>
+    <select name="payment" class="form-select" style="max-width:180px" onchange="this.form.submit()">
+        <option value="">All payments</option>
+        @foreach (var p in PaymentStatuses.All) { <option value="@p" selected="@(payment == p)">@p</option> }
+    </select>
+    @if (!string.IsNullOrEmpty(q) || !string.IsNullOrEmpty(status) || !string.IsNullOrEmpty(payment))
+    {
+        <a asp-action="SalesOrders" class="btn btn-light">Clear</a>
+    }
+</form>
+
+<div class="card table-card">
+    @if (Model.Any())
+    {
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+                <thead>
+                    <tr>
+                        <th>Order</th>
+                        <th>Customer</th>
+                        <th>Vehicle</th>
+                        <th class="text-end">Total</th>
+                        <th>Payment</th>
+                        <th>Status</th>
+                        <th style="min-width:320px">Update</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var order in Model)
+                    {
+                        <tr>
+                            <td><span class="ma-mono">@order.OrderNumber</span><br /><small class="text-muted text-nowrap">@order.OrderDate.ToString("dd MMM yyyy")</small></td>
+                            <td><span class="fw-semibold">@order.CustomerName</span><br /><small class="text-muted">@order.PhoneNumber</small></td>
+                            <td>@order.Vehicle.VehicleName<br /><small class="text-muted">Qty @order.Quantity</small></td>
+                            <td class="text-end text-nowrap">PKR @order.TotalAmount.ToString("N0")</td>
+                            <td><span class="ma-pill ma-pill-@StatusStyle.For(order.PaymentStatus)">@order.PaymentStatus</span></td>
+                            <td><span class="ma-pill ma-pill-@StatusStyle.For(order.OrderStatus)">@order.OrderStatus</span></td>
+                            <td>
+                                <form asp-action="UpdateOrderStatus" method="post" class="d-flex gap-2">
+                                    <input type="hidden" name="id" value="@order.Id" />
+                                    <input type="hidden" name="returnPage" value="SalesOrders" />
+                                    @if (isAdmin)
+                                    {
+                                        <select name="paymentStatus" class="form-select form-select-sm" aria-label="Payment status">
+                                            @foreach (var p in PaymentStatuses.All) { <option value="@p" selected="@(order.PaymentStatus == p)">@p</option> }
+                                        </select>
+                                    }
+                                    <select name="orderStatus" class="form-select form-select-sm" aria-label="Order status">
+                                        @foreach (var s in OrderStatuses.All) { <option value="@s" selected="@(order.OrderStatus == s)">@s</option> }
+                                    </select>
+                                    <button type="submit" class="btn btn-sm btn-primary">Save</button>
+                                </form>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+    else
+    {
+        <div class="ma-empty">
+            <div class="ma-empty-icon"><i class="ti ti-receipt"></i></div>
+            <h5>No orders found</h5>
+            <p>@(string.IsNullOrEmpty(q) && string.IsNullOrEmpty(status) && string.IsNullOrEmpty(payment) ? "Customer orders will appear here after checkout." : "Try changing the filters.")</p>
+        </div>
+    }
+</div>

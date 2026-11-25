@@ -1,0 +1,31 @@
+@model vehicle_showroom.Models.Vehicle
+@{
+    var css = ViewData["Css"] as string ?? "btn-cart-sm";
+    var label = ViewData["Label"] as string ?? "Add to Cart";
+}
+
+@if (!Model.InStock)
+{
+    <button type="button" class="@css" disabled>
+        <i class="fas fa-ban me-1"></i> Sold Out
+    </button>
+}
+else if (User.Identity?.IsAuthenticated != true)
+{
+    <a class="@css"
+       asp-area="Identity"
+       asp-page="/Account/Login"
+       asp-route-returnUrl="@Url.Action("VehicleDetails", "Home", new { id = Model.Id })">
+        <i class="fas fa-cart-plus me-1"></i> @label
+    </a>
+}
+else
+{
+    <form asp-controller="Cart" asp-action="AddToCart" method="post" class="d-inline">
+        <input type="hidden" name="vehicleId" value="@Model.Id" />
+        <input type="hidden" name="returnUrl" value="@(Context.Request.Path + Context.Request.QueryString)" />
+        <button type="submit" class="@css">
+            <i class="fas fa-cart-plus me-1"></i> @label
+        </button>
+    </form>
+}

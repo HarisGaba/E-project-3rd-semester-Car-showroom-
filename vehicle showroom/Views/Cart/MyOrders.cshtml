@@ -1,0 +1,61 @@
+﻿@model List<vehicle_showroom.Models.Order>
+@{
+    ViewData["Title"] = "My Orders";
+}
+
+<div class="container py-5">
+    <span class="ma-kicker">Account</span>
+    <h1 class="h2 text-white mt-2 mb-4">My Orders</h1>
+
+    @if (Model.Any())
+    {
+        <div class="ma-panel p-2 p-md-3">
+            <div class="table-responsive">
+                <table class="ma-table">
+                    <thead>
+                        <tr>
+                            <th>Vehicle</th>
+                            <th>Order</th>
+                            <th>Date</th>
+                            <th class="text-end">Amount</th>
+                            <th>Payment</th>
+                            <th>Status</th>
+                            <th></th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @foreach (var order in Model)
+                        {
+                            <tr>
+                                <td>
+                                    <div class="d-flex align-items-center gap-3">
+                                        <img src="@order.Vehicle.DisplayImage" width="76" class="rounded-3" style="aspect-ratio:16/10;object-fit:cover" alt="" />
+                                        <div>
+                                            <div class="fw-semibold text-nowrap">@order.Vehicle.VehicleName</div>
+                                            <small class="text-muted">Qty @order.Quantity</small>
+                                        </div>
+                                    </div>
+                                </td>
+                                <td class="text-nowrap">@order.OrderNumber</td>
+                                <td class="text-nowrap text-muted">@order.OrderDate.ToString("dd MMM yyyy")</td>
+                                <td class="text-end text-nowrap">PKR @order.TotalAmount.ToString("N0")</td>
+                                <td><span class="ma-pill ma-pill-@StatusStyle.For(order.PaymentStatus)">@order.PaymentStatus</span></td>
+                                <td><span class="ma-pill ma-pill-@StatusStyle.For(order.OrderStatus)">@order.OrderStatus</span></td>
+                                <td class="text-end"><a asp-action="TrackOrder" asp-route-id="@order.Id" class="ma-chip text-nowrap">Track <i class="fas fa-arrow-right"></i></a></td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    }
+    else
+    {
+        <div class="ma-empty">
+            <div class="ma-empty-icon"><i class="fas fa-receipt"></i></div>
+            <h4>No orders yet</h4>
+            <p>When you reserve a vehicle, you'll be able to follow it here from confirmation to delivery.</p>
+            <a asp-controller="Home" asp-action="Showroom" class="btn btn-red-solid">Find your next car</a>
+        </div>
+    }
+</div>

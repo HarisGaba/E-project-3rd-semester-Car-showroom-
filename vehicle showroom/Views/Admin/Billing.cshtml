@@ -1,0 +1,72 @@
+﻿@model List<vehicle_showroom.Models.Order>
+@{
+    ViewData["Title"] = "Billing & Invoices";
+    var payment = ViewBag.Payment as string;
+    var live = Model.Where(o => o.OrderStatus != OrderStatuses.Cancelled).ToList();
+    var collected = live.Where(o => o.PaymentStatus == PaymentStatuses.Paid).Sum(o => o.TotalAmount);
+    var outstanding = live.Where(o => o.PaymentStatus != PaymentStatuses.Paid).Sum(o => o.TotalAmount);
+}
+
+<div class="ma-head">
+    <div>
+        <span class="ma-eyebrow">Finance</span>
+        <h1>Billing &amp; invoices</h1>
+        <p>One invoice per sales order. Open an invoice to print it.</p>
+    </div>
+</div>
+
+<div class="row g-3 mb-1">
+    <div class="col-md-6"><div class="card mb-0"><div class="card-body ma-stat"><span class="ma-stat-icon dark"><i class="ti ti-cash"></i></span><div><div class="ma-stat-value">PKR @collected.ToString("N0")</div><div class="ma-stat-label">Collected@(string.IsNullOrEmpty(payment) ? "" : " (filtered)")</div></div></div></div></div>
+    <div class="col-md-6"><div class="card mb-0"><div class="card-body ma-stat"><span class="ma-stat-icon"><i class="ti ti-hourglass"></i></span><div><div class="ma-stat-value">PKR @outstanding.ToString("N0")</div><div class="ma-stat-label">Outstanding@(string.IsNullOrEmpty(payment) ? "" : " (filtered)")</div></div></div></div></div>
+</div>
+
+<div class="ma-toolbar mt-3">
+    <div class="ma-seg">
+        <a asp-action="Billing" class="@(string.IsNullOrEmpty(payment) ? "active" : "")">All</a>
+        @foreach (var p in PaymentStatuses.All)
+        {
+            <a asp-action="Billing" asp-route-payment="@p" class="@(payment == p ? "active" : "")">@p</a>
+        }
+    </div>
+</div>
+
+<div class="card table-card">
+    @if (Model.Any())
+    {
+        <div class="table-responsive">
+            <table class="table table-hover align-middle">
+                <thead>
+                    <tr><th>Invoice</th><th>Customer</th><th>Vehicle</th><th>Date</th><th class="text-end">Amount</th><th>Payment</th><th style="min-width:230px">Update</th><th></th></tr>
+                </thead>
+                <tbody>
+                    @foreach (var order in Model)
+                    {
+                        <tr class="@(order.OrderStatus == OrderStatuses.Cancelled ? "opacity-50" : "")">
+                            <td><span class="ma-mono">INV-@order.Id.ToString("0000")</span><br /><small class="text-muted">@order.OrderNumber</small></td>
+                            <td>@order.CustomerName</td>
+                            <td>@order.Vehicle.VehicleName</td>
+                            <td class="text-nowrap">@order.OrderDate.ToString("dd MMM yyyy")</td>
+                            <td class="text-end text-nowrap">PKR @order.TotalAmount.ToString("N0")</td>
+                            <td><span class="ma-pill ma-pill-@StatusStyle.For(order.PaymentStatus)">@order.PaymentStatus</span></td>
+                            <td>
+                                <form asp-action="UpdateOrderStatus" method="post" class="d-flex gap-2">
+                                    <input type="hidden" name="id" value="@order.Id" />
+                                    <input type="hidden" name="returnPage" value="Billing" />
+                                    <select name="paymentStatus" class="form-select form-select-sm" aria-label="Payment status">
+                                        @foreach (var p in PaymentStatuses.All) { <option value="@p" selected="@(order.PaymentStatus == p)">@p</option> }
+                                    </select>
+                                    <button type="submit" class="btn btn-sm btn-primary">Save</button>
+                                </form>
+                            </td>
+                            <td><a asp-action="Invoice" asp-route-id="@order.Id" class="btn btn-sm btn-light text-nowrap"><i class="ti ti-file-text"></i> Invoice</a></td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+    else
+    {
+        <div class="ma-empty"><div class="ma-empty-icon"><i class="ti ti-file-invoice"></i></div><h5>No invoices</h5><p>Invoices are created automatically when customers check out.</p></div>
+    }
+</div>

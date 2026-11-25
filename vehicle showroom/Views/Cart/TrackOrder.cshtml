@@ -1,0 +1,80 @@
+﻿@model vehicle_showroom.Models.Order
+@{
+    ViewData["Title"] = $"Track {Model.OrderNumber}";
+
+    var steps = new[]
+    {
+        (OrderStatuses.Pending, "Order placed", "Your reservation was received and the vehicle is held for you."),
+        (OrderStatuses.Confirmed, "Confirmed", "Our team verified your details and confirmed the order."),
+        (OrderStatuses.Processing, "Processing", "Payment, registration and delivery preparation are underway."),
+        (OrderStatuses.Delivered, "Delivered", "The vehicle has been handed over. Enjoy the drive!")
+    };
+
+    var cancelled = Model.OrderStatus == OrderStatuses.Cancelled;
+    var currentIndex = Array.FindIndex(steps, s => s.Item1 == Model.OrderStatus);
+    var canCancel = Model.OrderStatus == OrderStatuses.Pending && Model.PaymentStatus != PaymentStatuses.Paid;
+}
+
+<div class="container py-5">
+    <a asp-action="MyOrders" class="text-muted text-decoration-none small"><i class="fas fa-arrow-left me-1"></i> My Orders</a>
+    <h1 class="h2 text-white mt-3 mb-4">Order @Model.OrderNumber</h1>
+
+    <div class="row g-4">
+        <div class="col-lg-5">
+            <div class="ma-panel p-4">
+                <img src="@Model.Vehicle.DisplayImage" class="w-100 rounded-4 mb-4" style="aspect-ratio:16/10;object-fit:cover" alt="@Model.Vehicle.VehicleName" />
+                <span class="ma-kicker">@Model.Vehicle.Brand</span>
+                <h2 class="h4 text-white mt-1 mb-3">@Model.Vehicle.VehicleName</h2>
+
+                <div class="row g-2">
+                    <div class="col-6"><div class="ma-tile"><small>Amount</small><strong>PKR @Model.TotalAmount.ToString("N0")</strong></div></div>
+                    <div class="col-6"><div class="ma-tile"><small>Quantity</small><strong>@Model.Quantity</strong></div></div>
+                    <div class="col-6"><div class="ma-tile"><small>Payment</small><span class="ma-pill ma-pill-@StatusStyle.For(Model.PaymentStatus)">@Model.PaymentStatus</span></div></div>
+                    <div class="col-6"><div class="ma-tile"><small>Placed</small><strong>@Model.OrderDate.ToString("dd MMM yyyy")</strong></div></div>
+                    <div class="col-12"><div class="ma-tile"><small>Delivery to</small><strong class="fw-normal">@Model.CustomerName · @Model.PhoneNumber<br />@Model.Address</strong></div></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-7">
+            <div class="ma-panel p-4 p-md-5 h-100">
+                <h2 class="h5 text-white mb-4">Progress</h2>
+
+                @if (cancelled)
+                {
+                    <div class="ma-tile d-flex gap-3 align-items-start" style="border-color:rgba(239,68,68,.35)">
+                        <i class="fas fa-circle-xmark text-danger fs-4"></i>
+                        <div>
+                            <strong>This order was cancelled</strong>
+                            <p class="text-muted mb-0 small">The vehicle has been released back to inventory. Contact us if this wasn't expected.</p>
+                        </div>
+                    </div>
+                }
+                else
+                {
+                    <ol class="ma-steps">
+                        @for (var i = 0; i < steps.Length; i++)
+                        {
+                            var state = i < currentIndex || (i == currentIndex && i == steps.Length - 1) ? "done" : i == currentIndex ? "done current" : "";
+                            <li class="ma-step @state">
+                                <span class="ma-step-dot">@if (state.Contains("done")) {<i class="fas fa-check"></i>} else {@(i + 1)}</span>
+                                <h6 class="text-white">@steps[i].Item2</h6>
+                                <p>@steps[i].Item3</p>
+                            </li>
+                        }
+                    </ol>
+                }
+
+                <div class="d-flex flex-wrap gap-3 mt-5">
+                    <a asp-controller="Home" asp-action="Showroom" class="btn btn-gold-outline">Browse Vehicles</a>
+                    @if (canCancel)
+                    {
+                        <form asp-action="CancelOrder" asp-route-id="@Model.Id" method="post" data-confirm="Cancel @Model.OrderNumber? The vehicle will be released.">
+                            <button type="submit" class="btn btn-outline-danger rounded-pill px-4">Cancel Order</button>
+                        </form>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,60 @@
+﻿@model List<vehicle_showroom.ViewModels.UserRoleRow>
+@inject Microsoft.AspNetCore.Identity.UserManager<vehicle_showroom.Areas.Identity.Data.ApplicationUser> UserManager
+@{
+    ViewData["Title"] = "Users & Roles";
+    var me = UserManager.GetUserId(User);
+}
+
+<div class="ma-head">
+    <div>
+        <span class="ma-eyebrow">Security</span>
+        <h1>Users &amp; roles</h1>
+        <p>Every account that can sign in. Disabled accounts are signed out within a minute.</p>
+    </div>
+</div>
+
+<div class="card table-card">
+    <div class="table-responsive">
+        <table class="table table-hover align-middle">
+            <thead><tr><th>User</th><th>Roles</th><th>Type</th><th>Status</th><th class="text-end">Access</th></tr></thead>
+            <tbody>
+                @foreach (var row in Model)
+                {
+                    var user = row.User;
+                    var locked = user.Id == me || user.Email == "admin@showroom.com";
+                    <tr>
+                        <td><div class="fw-semibold">@(string.IsNullOrEmpty(user.FullName) ? user.Email : user.FullName)</div><small class="text-muted">@user.Email</small></td>
+                        <td>
+                            @if (row.Roles.Any())
+                            {
+                                foreach (var role in row.Roles)
+                                {
+                                    <span class="ma-pill ma-pill-@(role == "Admin" ? "danger" : role == "Employee" ? "info" : "muted") me-1">@role</span>
+                                }
+                            }
+                            else
+                            {
+                                <span class="text-muted small">—</span>
+                            }
+                        </td>
+                        <td>@user.UserRole@(string.IsNullOrEmpty(user.EmployeeRole) ? "" : $" · {user.EmployeeRole}")</td>
+                        <td><span class="ma-pill ma-pill-@(user.IsActive ? "success" : "danger")">@(user.IsActive ? "Active" : "Disabled")</span></td>
+                        <td class="text-end">
+                            @if (locked)
+                            {
+                                <span class="text-muted small"><i class="ti ti-lock"></i> Protected</span>
+                            }
+                            else
+                            {
+                                <form asp-action="ToggleUserActive" method="post" class="d-inline" data-confirm="@(user.IsActive ? "Disable" : "Enable") @user.Email?">
+                                    <input type="hidden" name="id" value="@user.Id" />
+                                    <button type="submit" class="btn btn-sm @(user.IsActive ? "btn-outline-danger" : "btn-outline-success")">@(user.IsActive ? "Disable" : "Enable")</button>
+                                </form>
+                            }
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>
